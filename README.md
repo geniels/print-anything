@@ -57,5 +57,5 @@ python -m unittest discover tests
 ## Limites conhecidos
 - Testado com OrcaSlicer 2.3/2.4 e perfis da Creality Ender-3 V3 KE. Outras impressoras devem funcionar,
   mas não foram testadas.
-- O `.3mf` gerado é conferido pelo conteúdo (perfis, G-code), não abrindo a interface: abra no Orca e
-  confira antes de imprimir (lista na skill, seção 6).
+- Validado na interface do OrcaSlicer 2.4 (nov/2026): o `.3mf` abre com os perfis e valores certos, sem
+  campos marcados como alterados. Mesmo assim, confira antes de imprimir (lista na skill, seção 6).

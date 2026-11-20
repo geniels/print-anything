@@ -102,6 +102,7 @@ O script resolve as armadilhas abaixo; se for gerar à mão, resolva todas:
 - Gravar `curr_bed_type` (ex.: "High Temp Plate"); sem isso vira "Cool Plate" e a mesa muda de temperatura.
 - Preencher `different_settings_to_system` no .3mf; vazio, a interface volta tudo ao perfil de fábrica.
 - Confira no G-code: `M190 S<mesa>` e `M109 S<bico>` têm de bater com o pedido.
+- Com essas correções, o .3mf foi validado na interface do Orca 2.4: abre com os valores certos e sem seta laranja.
 
 Nunca grave perfis direto em `%APPDATA%\OrcaSlicer\user\<id>`: a sincronização na nuvem apaga.
 Para o usuário importar um perfil: JSON com `"type"` em Arquivo → Importar → Importar configurações.
