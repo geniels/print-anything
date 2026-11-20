@@ -108,6 +108,10 @@ Nunca grave perfis direto em `%APPDATA%\OrcaSlicer\user\<id>`: a sincronização
 Para o usuário importar um perfil: JSON com `"type"` em Arquivo → Importar → Importar configurações.
 
 ## 6. Auditoria pelo usuário (no Orca)
+Para entregar já aberto: `orca_projeto.py ... --abrir` (gera e abre) ou `abrir_no_orca.py Mesa.3mf` (só abre).
+O Orca abre com as peças na mesa e os perfis certos, mas **pede um clique em Fatiar** (o fatiamento salvo no
+.3mf serve só para as estimativas). **Imprimir é sempre o usuário**, no botão do Orca, depois da auditoria:
+nunca envie para a impressora daqui.
 1. Abrir como **projeto**. 2. Conferir impressora, filamento e processo na barra de cima.
 3. Na tela do filamento não pode haver seta laranja nos campos alterados (seta = difere do salvo).
 4. Processo: paredes, preenchimento, brim, suporte. 5. Passar as camadas na visualização. 6. Fatiar de novo se mudou algo.

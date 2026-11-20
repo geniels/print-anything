@@ -106,6 +106,8 @@ def main(argv=None):
     ap.add_argument('--suporte', action='store_true', help='suporte em árvore, só na mesa')
     ap.add_argument('--mesa', default='High Temp Plate', help='tipo de mesa (define a temperatura usada)')
     ap.add_argument('--sem-fatiar', action='store_true')
+    ap.add_argument('--abrir', action='store_true',
+                    help='abre o projeto na interface do Orca para a auditoria; imprimir é sempre o usuário quem decide')
     ap.add_argument('--orca-usuario', default=None, help='pasta de perfis de usuário (padrão: detecta)')
     ap.add_argument('--saida', required=True, help='arquivo .3mf de saída')
     ap.add_argument('stls', nargs='+')
@@ -156,7 +158,16 @@ def main(argv=None):
         print(f'  alterado em relação ao sistema ({t}): {", ".join(x) or "nada"}')
     for k, v in resumo(saida).items():
         print(f'  {k}: {v}')
+    if a.abrir:
+        abrir_no_orca(saida)
     return 0
+
+
+def abrir_no_orca(caminho_3mf):
+    """Abre o .3mf na interface (janela própria, não espera fechar). Não imprime nada."""
+    flags = getattr(subprocess, 'DETACHED_PROCESS', 0) | getattr(subprocess, 'CREATE_NEW_PROCESS_GROUP', 0)
+    subprocess.Popen([os.path.join(pasta_orca(), 'orca-slicer.exe'), caminho_3mf], creationflags=flags, close_fds=True)
+    print(f'  aberto no OrcaSlicer: {caminho_3mf}')
 
 
 if __name__ == '__main__':

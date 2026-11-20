@@ -15,6 +15,7 @@ aquário pendurado com bomba impressa. Cada regra e cada script aqui resolve um 
 | `scripts/fusion_helpers.py` | Funções para usar no `execute_code` do MCP do Fusion: sólidos em mm, volume, interferência, teste de dobradiça, fotos, exportar STL já virado. |
 | `scripts/stl_balancos.py` | Lê um STL e lista as regiões que imprimem no ar, por altura e área. |
 | `scripts/orca_projeto.py` | Gera o `.3mf` do Orca com perfis completos, ajustes, tipo de mesa e já fatiado; confere temperaturas no G-code. |
+| `scripts/abrir_no_orca.py` | Abre um `.3mf` pronto na interface do Orca para a auditoria (o `orca_projeto.py --abrir` gera e abre). Imprimir é sempre no botão do Orca. |
 | `scripts/orca_perfis.py` | Resolve a herança de perfis do Orca dentro da marca certa e calcula o que difere do perfil de sistema. |
 | `exemplos/case-carregador/` | Case de duas peças para placa eletrônica: moldura no contorno da placa, tampa por pressão, guia de luz do LED. |
 | `exemplos/sump-pendurado/` | Sump com bomba centrífuga impressa: 3 mesas, dobradiça, peças desmontáveis, conta de esforço das garras. |
