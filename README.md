@@ -23,7 +23,8 @@ aquário pendurado com bomba impressa. Cada regra e cada script aqui resolve um 
 ## Requisitos
 - Windows com **Python 3.10+**.
 - **OrcaSlicer** instalado (padrão `C:\Program Files\OrcaSlicer`; outro lugar: variável `ORCA_DIR`).
-- **Fusion 360** com um servidor MCP que exponha uma ferramenta `execute_code` (Python na API do Fusion).
+- **Fusion 360** com o MCP oficial da Autodesk ativado (Preferências → Geral → API → Fusion MCP Server) e registrado
+  no Claude Code: `claude mcp add --transport http --scope user fusion-autodesk http://127.0.0.1:27182/mcp`.
   Sem o Fusion, os scripts do Orca e de balanços funcionam sozinhos.
 
 ## Instalar no Claude Code

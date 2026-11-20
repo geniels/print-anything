@@ -64,14 +64,21 @@ do conector = GND). Ligando direto em bateria/carro, fusível em linha (2–3 A 
 câmara com furo de Ø10 é impossível de montar; divida a peça e prenda com parafusos. Liste o que sai para limpeza.
 
 ## 3. Conferências obrigatórias no Fusion
-Use `scripts/fusion_helpers.py`. MCP comunitário: `exec(open(...).read())` no execute_code. MCP oficial da Autodesk
-(`fusion_mcp_execute`, featureType `script`): dentro de `def run(_context)`, `exec` num dicionário e `print` do resultado
-(exemplo no topo do arquivo). Unidades da API: **cm**.
+Use o **MCP oficial da Autodesk** (Fusion: Preferências → Geral → API → Fusion MCP Server; padrão
+`http://127.0.0.1:27182/mcp`) com `scripts/fusion_helpers.py`. Unidades da API: **cm**.
+- `fusion_mcp_execute` (featureType `script`): dentro de `def run(_context)`, `exec` dos auxiliares num dicionário e
+  `print` do resultado (exemplo no topo do arquivo). Não capture exceções. Só inspeção: `readOnly: true`.
+- `fusion_mcp_read`: `screenshot` (com `direction`: front, top, iso-top-right...) devolve a imagem direto;
+  `apiDocumentation` antes de usar uma função da API que você não conhece bem; `activeCommand` mostra o que o
+  usuário está fazendo no Fusion.
+- `fusion_mcp_update`: `undo` / `redo` para desfazer um teste.
+- Sem o oficial, um MCP comunitário com `execute_code` também serve: `exec(open(...).read())` direto.
 1. **Volume:** depois de cada operação, compare `vol(corpo)` com a conta à mão. Diferença = geometria errada.
 2. **Interferência:** `interferencias()` com todas as peças do conjunto deve voltar vazia.
 3. **Movimento:** dobradiças e tampas, `teste_dobradica()` de 0 ao ângulo pedido; ajuste o batente.
 4. **Corte:** `dentro(corpo, x, y, z)` em pontos de uma linha mostra a seção real (encaixes, lábios).
-5. **Fotos:** `foto()` de cada mudança e olhe a imagem antes de dizer que ficou certo.
+5. **Fotos:** `screenshot` do MCP oficial (ou `foto()` dos auxiliares para escolher corpos e câmera) de cada mudança,
+   em ~800 × 560 (custa metade dos tokens de 1200 × 850); olhe a imagem antes de dizer que ficou certo.
 
 Armadilhas da API:
 - `setSymmetricExtent(valor, True)`: o valor é o comprimento **total**.
