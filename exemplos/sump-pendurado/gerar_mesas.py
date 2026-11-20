@@ -31,13 +31,18 @@ MESAS = [
     ('Mesa1_Sump.3mf', True, ['M1_Sump.stl']),
     ('Mesa2_Tampa_Capa_Cesto.3mf', False, ['M2_Tampa_Sump_virada.stl', 'M2_Capa_Bomba_virada.stl', 'M2_Cesto_Midia.stl']),
     ('Mesa3_Bomba.3mf', False, ['M3_Bomba_Base_Voluta.stl', 'M3_Bomba_Torre.stl', 'M3_Bomba_Rotor.stl',
-                                'M3_Adaptador_Motor_130.stl', 'M3_Ponteira_Succao.stl']),
+                                'M3_Adaptador_Motor.stl', 'M3_Ponteira_Succao.stl']),
+    ('Mesa4_Gabarito_Colagem.3mf', False, ['M4_Gabarito_Colagem_A.stl', 'M4_Gabarito_Colagem_B.stl']),
 ]
+# o gabarito é ferramenta: menos parede e preenchimento
+MAIS_LEVE = {'Mesa4_Gabarito_Colagem.3mf': ['wall_loops=3', 'sparse_infill_density=15%']}
+FILAMENTO += ['filament_retraction_length=0.8', 'filament_retraction_speed=40', 'filament_wipe=1']  # menos teia no PETG
 
 os.makedirs(os.path.join(AQUI, '3mf'), exist_ok=True)
 falhas = 0
 for nome, suporte, stls in MESAS:
-    args = BASE + sum((['--ajuste', x] for x in PROCESSO), []) + sum((['--ajuste-filamento', x] for x in FILAMENTO), [])
+    proc = PROCESSO + MAIS_LEVE.get(nome, [])
+    args = BASE + sum((['--ajuste', x] for x in proc), []) + sum((['--ajuste-filamento', x] for x in FILAMENTO), [])
     args += ['--nome-processo', 'Sump Pendurado PETG' + (' + suporte' if suporte else '')]
     args += ['--suporte'] * suporte + ['--saida', os.path.join(AQUI, '3mf', nome)]
     args += [os.path.join(AQUI, 'stl', s) for s in stls]

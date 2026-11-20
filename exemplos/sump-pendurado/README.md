@@ -1,7 +1,7 @@
 # Exemplo: sump pendurado com bomba impressa
 
 Filtro (sump) que fica pendurado do lado de fora de um aquário de 25 × 12,5 × 17,5 cm (vidro de 3 mm),
-com bomba centrífuga impressa movida por um motor DC comum de carrinho (tamanho 130). Em PETG.
+com bomba centrífuga impressa movida por um motor DC **FF-180PA (3,2 V)**, da família do 130. Em PETG.
 
 ## Peças e mesas
 | Mesa | Arquivo | Peças | Tempo | PETG | Suporte |
@@ -9,6 +9,7 @@ com bomba centrífuga impressa movida por um motor DC comum de carrinho (tamanho
 | 1 | `3mf/Mesa1_Sump.3mf` | Sump (185 × 91 × 80 mm) | ~5h55 | ~180 g | árvore, só na mesa (garras, bica, dobradiça) |
 | 2 | `3mf/Mesa2_Tampa_Capa_Cesto.3mf` | Tampa e capa (viradas), cesto de mídia | ~2h55 | ~105 g | não |
 | 3 | `3mf/Mesa3_Bomba.3mf` | Base da voluta, torre, rotor, adaptador do motor, ponteira | ~3h15 | ~58 g | não |
+| 4 | `3mf/Mesa4_Gabarito_Colagem.3mf` | Gabarito de colagem (2 metades) — ferramenta, 3 paredes e 15% | ~1h40 | ~41 g | não |
 
 Configuração (igual nas 3): camada 0,2, 4 paredes, 5 topo/fundo, 25% gyroid, brim 5 mm por fora,
 bico 240/235 °C, mesa 78 °C (High Temp Plate), ventoinha desligada nas 3 primeiras camadas e 50% depois.
@@ -22,17 +23,25 @@ Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `p
   Conta: ~1,1 kg cheio → ~3,6 N por garra → ~1,2 MPa na raiz da aba.
 - **Bomba:** a base (voluta) fica no fundo do compartimento; a torre (tampa da voluta + tubo com janelas
   em ponta + anel do motor) é presa por 3 parafusos M3. O rotor sai por cima depois de tirar a torre.
-- **Rotor:** 6 pás sob um disco de Ø30; eixo de **Ø10** (era Ø7 × 57 mm e balançaria ao imprimir) com furo Ø2,2
-  para colar o eixo do motor (Ø2,0) com **epóxi**; cone anti-respingo logo acima da água.
+- **Motor (medido):** corpo 20 × 15 × 31 mm, anel da frente Ø5,7 × 2, saliência traseira 3 mm, terminais +4,5 mm.
+  No eixo vinha um cilindro de latão Ø5 × 9 mm com um pino fora de centro (era de máquina de cortar cabelo): o pino
+  foi cortado e o **cilindro virou o acoplamento**. Alimentar com ~3,3 V (conversor de 5 V), não 5 V direto.
+- **Rotor:** 6 pás sob um disco de Ø30; eixo de **Ø10** (era Ø7 × 57 mm e balançaria ao imprimir) com encaixe
+  **Ø5,2 × 12 mm** que abraça o latão, colado com **epóxi**; cone anti-respingo logo acima da água.
+- **Gabarito de colagem:** o rotor fica pendurado no motor (~60 mm em balanço); colado torto, a ponta bate. O gabarito
+  (2 metades com pinos) segura o motor pelo anel da frente e o eixo do rotor com 0,1 mm de folga, com as pás apoiadas
+  na altura da bomba. A cola cura com o conjunto **em pé** (motor em cima). Passe vaselina por dentro do gabarito.
 - **Fixações (intenção):** torre na base com 3 × M3 (orelhas Ø3,4, furo-guia Ø2,5 nas colunas); adaptador na torre
-  com 3 × M3; motor no berço por pressão (0,2 mm por lado, medidas típicas do 130) + gota de cola quente.
+  com 3 × M3; motor no berço por pressão (0,2 mm por lado, medida confirmada) + gota de cola quente; furo Ø6,1 centra
+  o anel da frente. Capa 5 mm mais alta que no 1º desenho: 4,5 mm livres acima dos terminais para a solda.
 - **Tampa** com dobradiça (pino de filamento 1,75 mm) que abre até 100°; **capa** do motor sai para cima.
 
 ## Montagem
 1. Base da bomba no compartimento da bomba (à esquerda); mangueira de sucção na espiga.
 2. Rotor na câmara (pás para baixo), torre por cima: 3 × M3 ×8 ou ×10 inox.
-3. Eixo do motor colado no furo Ø2,2 do rotor com epóxi; motor no berço do adaptador (gota de cola quente);
-   adaptador no anel da torre: 3 × M3 inox. Motor gira **anti-horário visto de cima**.
+3. Colagem: lixe o latão, epóxi no encaixe do rotor, rotor e motor no gabarito (pás no fundo, motor no bolsão),
+   feche as metades com elástico e deixe curar **em pé**. Depois: motor no berço do adaptador (gota de cola quente),
+   rotor na câmara, adaptador no anel da torre com 3 × M3 inox. Motor gira **anti-horário visto de cima**.
 4. Cesto com a mídia no compartimento do meio. Tampa: passe o filamento de 1,75 mm nas dobradiças.
 5. Capa da bomba por cima, com o fio saindo pelo rasgo de trás.
 

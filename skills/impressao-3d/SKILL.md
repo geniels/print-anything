@@ -33,6 +33,8 @@ Cada etapa tem uma conferência; não pule nenhuma, porque cada uma pegou um err
 | Encaixe em peça rígida **bem medida** (outra impressa, placa, motor medido) | 0,2 mm de folga por lado |
 | Encaixe em medida que **varia ou não foi confirmada** (vidro, motor ainda sem medir) | 0,5 mm por lado |
 | Furo para colar eixo com epóxi | +0,1 mm por lado sobre o eixo (ex.: eixo Ø2,0 → furo Ø2,2) |
+| Acoplar peça no eixo de motor reaproveitado | use a bucha/polia que já vem no eixo se for centrada (mais área de cola); parte fora de centro: corte e ligue o motor para ver se a vibração sumiu |
+| Peça girando em balanço (rotor pendurado no motor) | gabarito de colagem dividido ao meio que centra o motor e a peça, com batente na altura de trabalho; cura em pé |
 | Pino de filamento 1,75 mm (dobradiça) | furo Ø2,1 |
 | Balanço | até 45° sem suporte; mais que isso, chanfro a 45° ou ponte |
 | Ponte (vão reto, preso nas duas pontas) | até ~20 mm em PETG sem problema |
