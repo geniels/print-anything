@@ -21,20 +21,24 @@ Cada etapa tem uma conferência; não pule nenhuma, porque cada uma pegou um err
 - Pergunte a **forma real** do que vai ser encaixado ou segurado (redonda? cantos cortados? componentes saltando?),
   não só largura × altura.
 - Ao entregar, liste as suposições que fez; o usuário confere antes de imprimir.
+- **Registre a intenção** de cada encaixe e fixação nas notas do projeto (README ao lado dos arquivos): "eixo colado
+  com epóxi", "motor por pressão + cola quente", "3 × M3 no furo-guia". Sem isso, uma conferência depois lê folga
+  proposital como erro.
 - Defina com o usuário: onde a peça fica (sol? água? calor?), como fixa, como fecha, e o que precisa sair para limpeza.
 - Decida a **orientação de impressão já no projeto**. Ela muda o desenho (o que vira ponte, o que vira balanço).
 
 ## 2. Regras de projeto (bico 0,4, camada 0,2)
 | Situação | Regra |
 |---|---|
-| Encaixe deslizante entre peças | 0,2 mm de folga por lado |
-| Encaixe em peça externa (vidro, placa) | 0,5 mm por lado |
+| Encaixe em peça rígida **bem medida** (outra impressa, placa, motor medido) | 0,2 mm de folga por lado |
+| Encaixe em medida que **varia ou não foi confirmada** (vidro, motor ainda sem medir) | 0,5 mm por lado |
+| Furo para colar eixo com epóxi | +0,1 mm por lado sobre o eixo (ex.: eixo Ø2,0 → furo Ø2,2) |
 | Pino de filamento 1,75 mm (dobradiça) | furo Ø2,1 |
 | Balanço | até 45° sem suporte; mais que isso, chanfro a 45° ou ponte |
 | Ponte (vão reto, preso nas duas pontas) | até ~20 mm em PETG sem problema |
 | Topo de janela/rasgo em parede vertical | em ponta (≥50°) em vez de reto; rasgo **vertical** em vez de horizontal |
 | Degrau saliente para baixo | ≤1,5 mm imprime; prefira rampa de 45° |
-| Haste fina e alta (ex.: Ø5 × 50 mm) | balança: ligue as hastes com tubo/anel com janelas |
+| Haste ou eixo alto e fino | altura ÷ diâmetro até ~6 imprime firme; acima balança: engrosse (eixo do rotor Ø7 → Ø10) ou ligue as hastes com tubo/anel com janelas |
 | Placa horizontal entre hastes | não imprime no ar; use parede vertical ligando as hastes |
 | Disco largo sobre coluna estreita | saia (cilindro) por baixo com janelas para água/ar |
 | Borda que toca a mesa | chanfro 0,8–1 mm (pé de elefante), não raio |
