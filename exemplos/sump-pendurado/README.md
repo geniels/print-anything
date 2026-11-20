@@ -8,7 +8,7 @@ com bomba centrífuga impressa movida por um motor DC **FF-180PA (3,2 V)**, da f
 |---|---|---|---|---|---|
 | 1 | `3mf/Mesa1_Sump.3mf` | Sump (185 × 91 × 80 mm) | ~5h55 | ~180 g | árvore, só na mesa (garras, bica, dobradiça) |
 | 2 | `3mf/Mesa2_Tampa_Capa_Cesto.3mf` | Tampa e capa (viradas), cesto de mídia | ~2h55 | ~105 g | não |
-| 3 | `3mf/Mesa3_Bomba.3mf` | Base da voluta, torre, rotor, adaptador do motor, ponteira | ~3h15 | ~58 g | não |
+| 3 | `3mf/Mesa3_Bomba.3mf` | Base da voluta, torre, rotor, adaptador com placa separadora, ponteira | ~3h30 | ~64 g | não |
 | 4 | `3mf/Mesa4_Gabarito_Colagem.3mf` | Gabarito de colagem (2 metades) — ferramenta, 3 paredes e 15% | ~1h40 | ~41 g | não |
 
 Configuração (igual nas 3): camada 0,2, 4 paredes, 5 topo/fundo, 25% gyroid, brim 5 mm por fora,
@@ -34,6 +34,9 @@ Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `p
 - **Fixações (intenção):** torre na base com 3 × M3 (orelhas Ø3,4, furo-guia Ø2,5 nas colunas); adaptador na torre
   com 3 × M3; motor no berço por pressão (0,2 mm por lado, medida confirmada) + gota de cola quente; furo Ø6,1 centra
   o anel da frente. Capa 5 mm mais alta que no 1º desenho: 4,5 mm livres acima dos terminais para a solda.
+- **Placa separadora:** a base do adaptador do motor vai até quase as paredes da capa (52 × 56 mm, por dentro do
+  degrau interno da capa) e separa o ar úmido do compartimento da bomba do espaço do motor, que respira pelas frestas
+  da capa. Recorte em U para a mangueira entrar de lado; o fio passa por cima da placa até o rasgo de trás.
 - **Espigas** (base da bomba e ponteira): corpo Ø8,2, anéis em rampa Ø9,0, furo Ø6 — medida de uma peça anterior que
   vedou com a mangueira de nível 5/16". Para encaixar, ponta da mangueira 30 s em água quente.
 - **Tampa** com dobradiça (pino de filamento 1,75 mm) que abre até 100°; **capa** do motor sai para cima.
