@@ -34,6 +34,8 @@ Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `p
 - **Fixações (intenção):** torre na base com 3 × M3 (orelhas Ø3,4, furo-guia Ø2,5 nas colunas); adaptador na torre
   com 3 × M3; motor no berço por pressão (0,2 mm por lado, medida confirmada) + gota de cola quente; furo Ø6,1 centra
   o anel da frente. Capa 5 mm mais alta que no 1º desenho: 4,5 mm livres acima dos terminais para a solda.
+- **Espigas** (base da bomba e ponteira): corpo Ø8,2, anéis em rampa Ø9,0, furo Ø6 — medida de uma peça anterior que
+  vedou com a mangueira de nível 5/16". Para encaixar, ponta da mangueira 30 s em água quente.
 - **Tampa** com dobradiça (pino de filamento 1,75 mm) que abre até 100°; **capa** do motor sai para cima.
 
 ## Montagem

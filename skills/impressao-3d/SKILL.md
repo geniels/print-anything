@@ -55,6 +55,7 @@ Cada etapa tem uma conferência; não pule nenhuma, porque cada uma pegou um err
 | Janela de LED | furo Ø3 + pedaço de filamento transparente 1,75 mm como guia de luz |
 | Fio soldado saindo da case | rasgo aberto por cima (o fio deita depois de soldado) + alívio de tração |
 | Componente que esquenta | frestas de ventilação em cima dele |
+| Espiga de mangueira | copie a medida de uma peça que já vedou com a mesma mangueira. Nível 5/16" (furo ~8): corpo Ø8,2, anéis em rampa Ø9,0 → Ø8,2 em 1,5 mm, furo Ø6 (testado). Encaixe com a ponta em água quente |
 
 **Esforço:** faça a conta à mão quando houver carga (peso, alavanca, momento ÷ braço, σ = M / (b·t²/6)).
 Para PETG entre camadas, mire em ≤ 1/10 de ~20 MPa se a carga for contínua e na água (fluência).
