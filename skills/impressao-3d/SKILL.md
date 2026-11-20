@@ -9,8 +9,14 @@ Fluxo: **medir → modelar → conferir → exportar já virado → projeto .3mf
 Cada etapa tem uma conferência; não pule nenhuma, porque cada uma pegou um erro real.
 
 ## 1. Antes de modelar
+- **Olhe as fotos de novo antes de perguntar.** Perguntar o que já está na foto irrita e atrasa.
 - Peça medidas de paquímetro e fotos com régua. Não chute dimensão que define encaixe.
+- **Fixe uma referência** (ex.: Z = 0 na face de cima da placa principal) e peça as medidas "para cima" e "para baixo"
+  dela. Frases como "sobe 2 mm acima de" são lidas de jeitos diferentes.
 - Desenhe em ASCII as cotas que precisa (A, B, C...) quando o pedido for ambíguo; o usuário responde com números.
+- Pergunte a **forma real** do que vai ser encaixado ou segurado (redonda? cantos cortados? componentes saltando?),
+  não só largura × altura.
+- Ao entregar, liste as suposições que fez; o usuário confere antes de imprimir.
 - Defina com o usuário: onde a peça fica (sol? água? calor?), como fixa, como fecha, e o que precisa sair para limpeza.
 - Decida a **orientação de impressão já no projeto**. Ela muda o desenho (o que vira ponte, o que vira balanço).
 
@@ -33,9 +39,22 @@ Cada etapa tem uma conferência; não pule nenhuma, porque cada uma pegou um err
 | Inserto M3 de cravar a quente | furo Ø4,0–4,2, parede ≥ 2 mm em volta |
 | Canto que segura carga | raio na raiz (R1 já reduz muito o pico), mais largura e espessura |
 | Peça com água / que segura rosca | 4 paredes, 5 camadas de topo e fundo |
+| Segurar placa ou peça | moldura que **copia o contorno real**, 0,2 mm de folga, aba de 1 mm; ranhura reta só para peça retangular |
+| Tampa por pressão | lábio 1,2 mm × 1,5 mm, 0,2 mm de folga por lado (encaixou de primeira) + pé de elefante 0,15 |
+| Recorte de conector (USB etc.) | 0,4 mm de folga por lado; desloque conforme a assimetria medida |
+| Janela de LED | furo Ø3 + pedaço de filamento transparente 1,75 mm como guia de luz |
+| Fio soldado saindo da case | rasgo aberto por cima (o fio deita depois de soldado) + alívio de tração |
+| Componente que esquenta | frestas de ventilação em cima dele |
 
 **Esforço:** faça a conta à mão quando houver carga (peso, alavanca, momento ÷ braço, σ = M / (b·t²/6)).
 Para PETG entre camadas, mire em ≤ 1/10 de ~20 MPa se a carga for contínua e na água (fluência).
+
+**Material pelo ambiente:** bancada → PETG; dentro de carro ou no sol → ASA (PETG amolece perto de 80 °C).
+
+**Eletrônica dentro da case:** antes de soldar, identifique os terminais no multímetro (continuidade com a carcaça
+do conector = GND). Ligando direto em bateria/carro, fusível em linha (2–3 A para carregador USB) e atenção à polaridade.
+
+**Primeiro teste:** imprima antes a peça rápida que testa o encaixe (ex.: a tampa) e só depois a grande.
 
 **Montagem e manutenção:** para cada peça, pergunte "por onde ela entra?". Um rotor de Ø30 dentro de uma
 câmara com furo de Ø10 é impossível de montar; divida a peça e prenda com parafusos. Liste o que sai para limpeza.

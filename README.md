@@ -4,8 +4,8 @@ Plugin do [Claude Code](https://claude.com/claude-code) para projetar peças de 
 e preparar a impressão no **OrcaSlicer**: da medida no paquímetro até um projeto `.3mf` pronto para
 auditar e mandar para a impressora.
 
-Nasceu de um projeto real (um sump de aquário pendurado com bomba impressa; veja `exemplos/`). Cada regra
-e cada script aqui resolve um erro que aconteceu de verdade nesse projeto.
+Nasceu de projetos reais (veja `exemplos/`): uma case para a placa de um carregador veicular e um sump de
+aquário pendurado com bomba impressa. Cada regra e cada script aqui resolve um erro que aconteceu de verdade.
 
 ## O que tem
 | Parte | O que faz |
@@ -16,7 +16,8 @@ e cada script aqui resolve um erro que aconteceu de verdade nesse projeto.
 | `scripts/stl_balancos.py` | Lê um STL e lista as regiões que imprimem no ar, por altura e área. |
 | `scripts/orca_projeto.py` | Gera o `.3mf` do Orca com perfis completos, ajustes, tipo de mesa e já fatiado; confere temperaturas no G-code. |
 | `scripts/orca_perfis.py` | Resolve a herança de perfis do Orca dentro da marca certa e calcula o que difere do perfil de sistema. |
-| `exemplos/sump-pendurado/` | STLs na posição de impressão, os 3 projetos `.3mf`, o STEP e o script que gera as mesas. |
+| `exemplos/case-carregador/` | Case de duas peças para placa eletrônica: moldura no contorno da placa, tampa por pressão, guia de luz do LED. |
+| `exemplos/sump-pendurado/` | Sump com bomba centrífuga impressa: 3 mesas, dobradiça, peças desmontáveis, conta de esforço das garras. |
 
 ## Requisitos
 - Windows com **Python 3.10+**.
