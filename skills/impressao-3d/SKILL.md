@@ -6,6 +6,10 @@ description: Projeta peças para impressão 3D FDM no Fusion 360 (via MCP execut
 # Impressão 3D: do projeto à mesa
 
 Fluxo: **medir → modelar → conferir → exportar já virado → projeto .3mf → auditar no Orca → imprimir**.
+
+**Onde estão os scripts:** na pasta `scripts/` da raiz do plugin, dois níveis acima da pasta desta skill
+(`<pasta da skill>/../../scripts/`). Abaixo, `scripts/...` significa esse caminho; use-o absoluto ao rodar.
+Exemplos completos: `<pasta da skill>/../../exemplos/`.
 Cada etapa tem uma conferência; não pule nenhuma, porque cada uma pegou um erro real.
 
 ## 1. Antes de modelar
