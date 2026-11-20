@@ -12,7 +12,9 @@ aquário pendurado com bomba impressa. Cada regra e cada script aqui resolve um 
 |---|---|
 | `skills/impressao-3d/SKILL.md` | O conhecimento: fluxo, regras de projeto para FDM, conferências obrigatórias, armadilhas do Fusion e do Orca, PETG sem empenar. O Claude carrega sozinho quando o assunto é impressão 3D. |
 | `agents/projetista-3d.md` | Subagente que executa o fluxo inteiro e devolve um relatório. |
-| `scripts/fusion_helpers.py` | Funções para usar no `execute_code` do MCP do Fusion: sólidos em mm, volume, interferência, teste de dobradiça, fotos, exportar STL já virado. |
+| `commands/` | Atalhos: `/print-anything:conferir` (volume, interferência, balanços, foto, sem alterar nada), `/print-anything:mesa` (exporta, gera o `.3mf` e abre no Orca), `/print-anything:registrar` (grava lições e exemplos neste repositório). |
+| `.mcp.json` | Conecta o MCP oficial do Fusion (`http://127.0.0.1:27182/mcp`) ao instalar o plugin. |
+| `scripts/fusion_helpers.py` | Funções para os scripts do MCP do Fusion: sólidos em mm, volume, interferência, teste de dobradiça, fotos, exportar STL já virado. |
 | `scripts/stl_balancos.py` | Lê um STL e lista as regiões que imprimem no ar, por altura e área. |
 | `scripts/orca_projeto.py` | Gera o `.3mf` do Orca com perfis completos, ajustes, tipo de mesa e já fatiado; confere temperaturas no G-code. |
 | `scripts/abrir_no_orca.py` | Abre um `.3mf` pronto na interface do Orca para a auditoria (o `orca_projeto.py --abrir` gera e abre). Imprimir é sempre no botão do Orca. |
@@ -23,8 +25,8 @@ aquário pendurado com bomba impressa. Cada regra e cada script aqui resolve um 
 ## Requisitos
 - Windows com **Python 3.10+**.
 - **OrcaSlicer** instalado (padrão `C:\Program Files\OrcaSlicer`; outro lugar: variável `ORCA_DIR`).
-- **Fusion 360** com o MCP oficial da Autodesk ativado (Preferências → Geral → API → Fusion MCP Server) e registrado
-  no Claude Code: `claude mcp add --transport http --scope user fusion-autodesk http://127.0.0.1:27182/mcp`.
+- **Fusion 360** com o MCP oficial da Autodesk ativado (Preferências → Geral → API → Fusion MCP Server). O plugin
+  já conecta o Claude Code a ele na porta padrão 27182; se a sua for outra, ajuste `.mcp.json`.
   Sem o Fusion, os scripts do Orca e de balanços funcionam sozinhos.
 
 ## Instalar no Claude Code
@@ -36,7 +38,9 @@ Repositório privado: o Claude Code usa as credenciais do git/GitHub da máquina
 Ou a partir de uma cópia local: `/plugin marketplace add C:\caminho\para\print-anything`.
 
 ## Usar
-Peça normalmente, por exemplo:
+Atalhos: `/print-anything:conferir`, `/print-anything:mesa [peças]`, `/print-anything:registrar [lição]`.
+
+Ou peça normalmente, por exemplo:
 - "Modela uma case para esta placa; as medidas são ..."
 - "Essa peça imprime sem suporte?"
 - "Gera o projeto do Orca desta mesa com PETG."
