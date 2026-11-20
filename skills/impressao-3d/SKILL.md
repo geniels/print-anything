@@ -64,7 +64,9 @@ do conector = GND). Ligando direto em bateria/carro, fusível em linha (2–3 A 
 câmara com furo de Ø10 é impossível de montar; divida a peça e prenda com parafusos. Liste o que sai para limpeza.
 
 ## 3. Conferências obrigatórias no Fusion
-Use `scripts/fusion_helpers.py` (`exec(open(...).read())` dentro do execute_code). Unidades da API: **cm**.
+Use `scripts/fusion_helpers.py`. MCP comunitário: `exec(open(...).read())` no execute_code. MCP oficial da Autodesk
+(`fusion_mcp_execute`, featureType `script`): dentro de `def run(_context)`, `exec` num dicionário e `print` do resultado
+(exemplo no topo do arquivo). Unidades da API: **cm**.
 1. **Volume:** depois de cada operação, compare `vol(corpo)` com a conta à mão. Diferença = geometria errada.
 2. **Interferência:** `interferencias()` com todas as peças do conjunto deve voltar vazia.
 3. **Movimento:** dobradiças e tampas, `teste_dobradica()` de 0 ao ângulo pedido; ajuste o batente.

@@ -1,7 +1,15 @@
 """Funções auxiliares para modelar no Fusion 360 pelo MCP (ferramenta execute_code).
 
-Uso dentro do execute_code:
+Uso no MCP comunitário (ferramenta execute_code):
     exec(open(r'<caminho>/fusion_helpers.py', encoding='utf-8').read())
+
+Uso no MCP oficial da Autodesk (fusion_mcp_execute, featureType "script"): o script precisa de
+`def run(_context: str)` e devolve o resultado por print(); não capture exceções.
+    def run(_context: str):
+        ns = {}
+        exec(open(r'<caminho>/fusion_helpers.py', encoding='utf-8').read(), ns)
+        print(ns['vol'](ns['body']('Sump')))
+Só leitura: passe readOnly=true (roda até com um comando do Fusion aberto).
 
 Convenção: todas as funções recebem milímetros; a API do Fusion trabalha em cm
 e a conversão é feita aqui. Corpos sólidos via TemporaryBRepManager entram no
