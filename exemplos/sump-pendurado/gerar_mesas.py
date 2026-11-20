@@ -1,0 +1,45 @@
+"""Gera os 3 projetos do Orca do sump pendurado só com perfis de sistema + ajustes.
+
+Rodar: python exemplos/sump-pendurado/gerar_mesas.py
+Requer OrcaSlicer instalado (perfis da Creality Ender-3 V3 KE).
+"""
+import os
+import sys
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(AQUI, '..', '..', 'scripts'))
+import orca_projeto  # noqa: E402
+
+BASE = [
+    '--impressora', 'Creality Ender-3 V3 KE 0.4 nozzle',
+    '--filamento', 'Creality Generic PETG @Ender-3V3-all',
+    '--processo', '0.20mm Standard @Creality Ender3V3KE',
+    '--mesa', 'High Temp Plate',
+]
+# PETG sem empenar, peça que vai ficar na água: 4 paredes para vedar e segurar rosca de parafuso
+PROCESSO = ['wall_loops=4', 'sparse_infill_density=25%', 'sparse_infill_pattern=gyroid',
+            'top_shell_layers=5', 'bottom_shell_layers=5', 'initial_layer_speed=35',
+            'outer_wall_speed=100', 'inner_wall_speed=150', 'sparse_infill_speed=180',
+            'elefant_foot_compensation=0.15', 'brim_type=outer_only', 'brim_width=5']
+FILAMENTO = ['nozzle_temperature=235', 'nozzle_temperature_initial_layer=240',
+             'nozzle_temperature_range_low=235', 'nozzle_temperature_range_high=240',
+             'hot_plate_temp=78', 'hot_plate_temp_initial_layer=78',
+             'textured_plate_temp=78', 'textured_plate_temp_initial_layer=78',
+             'fan_min_speed=50', 'fan_max_speed=50', 'close_fan_the_first_x_layers=3',
+             'filament_max_volumetric_speed=28']
+MESAS = [
+    ('Mesa1_Sump.3mf', True, ['M1_Sump.stl']),
+    ('Mesa2_Tampa_Capa_Cesto.3mf', False, ['M2_Tampa_Sump_virada.stl', 'M2_Capa_Bomba_virada.stl', 'M2_Cesto_Midia.stl']),
+    ('Mesa3_Bomba.3mf', False, ['M3_Bomba_Base_Voluta.stl', 'M3_Bomba_Torre.stl', 'M3_Bomba_Rotor.stl',
+                                'M3_Adaptador_Motor_130.stl', 'M3_Ponteira_Succao.stl']),
+]
+
+os.makedirs(os.path.join(AQUI, '3mf'), exist_ok=True)
+falhas = 0
+for nome, suporte, stls in MESAS:
+    args = BASE + sum((['--ajuste', x] for x in PROCESSO), []) + sum((['--ajuste-filamento', x] for x in FILAMENTO), [])
+    args += ['--nome-processo', 'Sump Pendurado PETG' + (' + suporte' if suporte else '')]
+    args += ['--suporte'] * suporte + ['--saida', os.path.join(AQUI, '3mf', nome)]
+    args += [os.path.join(AQUI, 'stl', s) for s in stls]
+    falhas += orca_projeto.main(args)
+sys.exit(falhas)

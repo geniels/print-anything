@@ -1,0 +1,97 @@
+---
+name: impressao-3d
+description: Projeta peças para impressão 3D FDM no Fusion 360 (via MCP execute_code) e prepara a impressão no OrcaSlicer. Use quando o pedido for modelar ou ajustar uma peça para imprimir, revisar se uma peça imprime sem suporte ou aguenta esforço, gerar projeto .3mf do Orca com as configurações, ou tirar dúvidas de PETG, empenamento e suporte.
+---
+
+# Impressão 3D: do projeto à mesa
+
+Fluxo: **medir → modelar → conferir → exportar já virado → projeto .3mf → auditar no Orca → imprimir**.
+Cada etapa tem uma conferência; não pule nenhuma, porque cada uma pegou um erro real.
+
+## 1. Antes de modelar
+- Peça medidas de paquímetro e fotos com régua. Não chute dimensão que define encaixe.
+- Desenhe em ASCII as cotas que precisa (A, B, C...) quando o pedido for ambíguo; o usuário responde com números.
+- Defina com o usuário: onde a peça fica (sol? água? calor?), como fixa, como fecha, e o que precisa sair para limpeza.
+- Decida a **orientação de impressão já no projeto**. Ela muda o desenho (o que vira ponte, o que vira balanço).
+
+## 2. Regras de projeto (bico 0,4, camada 0,2)
+| Situação | Regra |
+|---|---|
+| Encaixe deslizante entre peças | 0,2 mm de folga por lado |
+| Encaixe em peça externa (vidro, placa) | 0,5 mm por lado |
+| Pino de filamento 1,75 mm (dobradiça) | furo Ø2,1 |
+| Balanço | até 45° sem suporte; mais que isso, chanfro a 45° ou ponte |
+| Ponte (vão reto, preso nas duas pontas) | até ~20 mm em PETG sem problema |
+| Topo de janela/rasgo em parede vertical | em ponta (≥50°) em vez de reto; rasgo **vertical** em vez de horizontal |
+| Degrau saliente para baixo | ≤1,5 mm imprime; prefira rampa de 45° |
+| Haste fina e alta (ex.: Ø5 × 50 mm) | balança: ligue as hastes com tubo/anel com janelas |
+| Placa horizontal entre hastes | não imprime no ar; use parede vertical ligando as hastes |
+| Disco largo sobre coluna estreita | saia (cilindro) por baixo com janelas para água/ar |
+| Borda que toca a mesa | chanfro 0,8–1 mm (pé de elefante), não raio |
+| Cantos verticais externos | raio R3, igual em peças que encostam (ficam com uma linha só) |
+| Parafuso M3 no plástico | furo-guia Ø2,5; rosca ≥ 6 mm (2×d); passante Ø3,4; ressalto ≥ R4 |
+| Inserto M3 de cravar a quente | furo Ø4,0–4,2, parede ≥ 2 mm em volta |
+| Canto que segura carga | raio na raiz (R1 já reduz muito o pico), mais largura e espessura |
+| Peça com água / que segura rosca | 4 paredes, 5 camadas de topo e fundo |
+
+**Esforço:** faça a conta à mão quando houver carga (peso, alavanca, momento ÷ braço, σ = M / (b·t²/6)).
+Para PETG entre camadas, mire em ≤ 1/10 de ~20 MPa se a carga for contínua e na água (fluência).
+
+**Montagem e manutenção:** para cada peça, pergunte "por onde ela entra?". Um rotor de Ø30 dentro de uma
+câmara com furo de Ø10 é impossível de montar; divida a peça e prenda com parafusos. Liste o que sai para limpeza.
+
+## 3. Conferências obrigatórias no Fusion
+Use `scripts/fusion_helpers.py` (`exec(open(...).read())` dentro do execute_code). Unidades da API: **cm**.
+1. **Volume:** depois de cada operação, compare `vol(corpo)` com a conta à mão. Diferença = geometria errada.
+2. **Interferência:** `interferencias()` com todas as peças do conjunto deve voltar vazia.
+3. **Movimento:** dobradiças e tampas, `teste_dobradica()` de 0 ao ângulo pedido; ajuste o batente.
+4. **Corte:** `dentro(corpo, x, y, z)` em pontos de uma linha mostra a seção real (encaixes, lábios).
+5. **Fotos:** `foto()` de cada mudança e olhe a imagem antes de dizer que ficou certo.
+
+Armadilhas da API:
+- `setSymmetricExtent(valor, True)`: o valor é o comprimento **total**.
+- Use `sketch.modelToSketchSpace` para pontos de esboço; os eixos do esboço não batem com os do modelo.
+- Exportar STL de corpo **oculto** falha sem erro: deixe visível.
+- Dividir corpo por plano pode gerar 3+ corpos (partes desconectadas); junte as que forem da mesma peça.
+- Depois de chanfro/arredondamento, referências antigas de face ficam inválidas: busque de novo.
+- Corpos temporários: `TemporaryBRepManager` + BaseFeature; para desfazer, `timeline.markerPosition` + `deleteAllAfterMarker`.
+- Bibliotecas de aparência podem vir com nome traduzido (ex.: "Biblioteca de aparência do Fusion").
+
+## 4. Exportar
+- Exporte **já na posição de impressão** (`exportar_stl(corpo, caminho, girar_x=180)` para tampas/capas).
+- Nome do arquivo com a mesa: `M1_...`, `M2_...`.
+- Rode `python scripts/stl_balancos.py peca.stl` em peças com dúvida: mostra área no ar por altura.
+  Grande e plana no meio = ponte/suporte; poucos mm² = degrau desprezível.
+
+## 5. Projeto do Orca (.3mf)
+Agrupe por mesa (cama 220×220 na Ender-3 V3 KE): peça grande sozinha; peças pequenas e altas numa mesa
+própria (se uma soltar, perde só ela). Mesmas configurações em tudo; o suporte é a exceção, só onde precisa.
+
+```
+python scripts/orca_projeto.py --impressora "<perfil>" --filamento "<perfil>" --processo "<perfil>" \
+  --ajuste wall_loops=4 --ajuste-filamento hot_plate_temp=78 --mesa "High Temp Plate" \
+  [--suporte] --nome-processo "Projeto X" --saida Mesa1.3mf M1_peca.stl
+```
+O script resolve as armadilhas abaixo; se for gerar à mão, resolva todas:
+- Perfil de usuário só tem diferenças: a CLI exige perfil completo (erro -5).
+- Achatar a herança **dentro da marca**: `fdm_filament_pet` existe em ~30 pastas com valores diferentes.
+- Manter `inherits` apontando para o perfil de sistema, senão "processo incompatível" (erro -17).
+- Gravar `curr_bed_type` (ex.: "High Temp Plate"); sem isso vira "Cool Plate" e a mesa muda de temperatura.
+- Preencher `different_settings_to_system` no .3mf; vazio, a interface volta tudo ao perfil de fábrica.
+- Confira no G-code: `M190 S<mesa>` e `M109 S<bico>` têm de bater com o pedido.
+
+Nunca grave perfis direto em `%APPDATA%\OrcaSlicer\user\<id>`: a sincronização na nuvem apaga.
+Para o usuário importar um perfil: JSON com `"type"` em Arquivo → Importar → Importar configurações.
+
+## 6. Auditoria pelo usuário (no Orca)
+1. Abrir como **projeto**. 2. Conferir impressora, filamento e processo na barra de cima.
+3. Na tela do filamento não pode haver seta laranja nos campos alterados (seta = difere do salvo).
+4. Processo: paredes, preenchimento, brim, suporte. 5. Passar as camadas na visualização. 6. Fatiar de novo se mudou algo.
+Alerta de suporte do fatiador: rode `stl_balancos.py` e explique cada região antes de mandar ignorar.
+Nunca ponha suporte em cavidade fechada (entre pás de rotor, dentro de saia): não sai.
+
+## 7. PETG sem empenar
+Mesa 75–80 °C, ventoinha desligada nas 3 primeiras camadas e ≤50% depois, brim 5 mm por fora, primeira
+camada 35 mm/s, cantos arredondados. Do lado do usuário: mesa limpa (detergente ou isopropílico), sem
+corrente de ar, **cola bastão na PEI lisa** (PETG gruda demais e arranca a película), tirar a peça fria.
+Acompanhar a primeira camada e os primeiros 10–15 min.

@@ -1,0 +1,60 @@
+# print-anything
+
+Plugin do [Claude Code](https://claude.com/claude-code) para projetar peças de impressão 3D no **Fusion 360**
+e preparar a impressão no **OrcaSlicer**: da medida no paquímetro até um projeto `.3mf` pronto para
+auditar e mandar para a impressora.
+
+Nasceu de um projeto real (um sump de aquário pendurado com bomba impressa; veja `exemplos/`). Cada regra
+e cada script aqui resolve um erro que aconteceu de verdade nesse projeto.
+
+## O que tem
+| Parte | O que faz |
+|---|---|
+| `skills/impressao-3d/SKILL.md` | O conhecimento: fluxo, regras de projeto para FDM, conferências obrigatórias, armadilhas do Fusion e do Orca, PETG sem empenar. O Claude carrega sozinho quando o assunto é impressão 3D. |
+| `agents/projetista-3d.md` | Subagente que executa o fluxo inteiro e devolve um relatório. |
+| `scripts/fusion_helpers.py` | Funções para usar no `execute_code` do MCP do Fusion: sólidos em mm, volume, interferência, teste de dobradiça, fotos, exportar STL já virado. |
+| `scripts/stl_balancos.py` | Lê um STL e lista as regiões que imprimem no ar, por altura e área. |
+| `scripts/orca_projeto.py` | Gera o `.3mf` do Orca com perfis completos, ajustes, tipo de mesa e já fatiado; confere temperaturas no G-code. |
+| `scripts/orca_perfis.py` | Resolve a herança de perfis do Orca dentro da marca certa e calcula o que difere do perfil de sistema. |
+| `exemplos/sump-pendurado/` | STLs na posição de impressão, os 3 projetos `.3mf`, o STEP e o script que gera as mesas. |
+
+## Requisitos
+- Windows com **Python 3.10+**.
+- **OrcaSlicer** instalado (padrão `C:\Program Files\OrcaSlicer`; outro lugar: variável `ORCA_DIR`).
+- **Fusion 360** com um servidor MCP que exponha uma ferramenta `execute_code` (Python na API do Fusion).
+  Sem o Fusion, os scripts do Orca e de balanços funcionam sozinhos.
+
+## Instalar no Claude Code
+Repositório privado: o Claude Code usa as credenciais do git/GitHub da máquina.
+```
+/plugin marketplace add geniels/print-anything
+/plugin install print-anything@print-anything
+```
+Ou a partir de uma cópia local: `/plugin marketplace add C:\caminho\para\print-anything`.
+
+## Usar
+Peça normalmente, por exemplo:
+- "Modela uma case para esta placa; as medidas são ..."
+- "Essa peça imprime sem suporte?"
+- "Gera o projeto do Orca desta mesa com PETG."
+
+Os scripts também rodam direto:
+```
+python scripts/stl_balancos.py peca.stl
+python scripts/orca_projeto.py --impressora "Creality Ender-3 V3 KE 0.4 nozzle" ^
+  --filamento "Creality Generic PETG @Ender-3V3-all" --processo "0.20mm Standard @Creality Ender3V3KE" ^
+  --ajuste wall_loops=4 --ajuste-filamento hot_plate_temp=78 --mesa "High Temp Plate" ^
+  --suporte --saida Mesa1.3mf peca.stl
+```
+Os nomes de perfil podem ser de sistema ou seus (o script procura em `%APPDATA%\OrcaSlicer\user`).
+
+## Testes
+```
+python -m unittest discover tests
+```
+
+## Limites conhecidos
+- Testado com OrcaSlicer 2.3/2.4 e perfis da Creality Ender-3 V3 KE. Outras impressoras devem funcionar,
+  mas não foram testadas.
+- O `.3mf` gerado é conferido pelo conteúdo (perfis, G-code), não abrindo a interface: abra no Orca e
+  confira antes de imprimir (lista na skill, seção 6).
