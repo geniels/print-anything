@@ -103,6 +103,8 @@ def main(argv=None):
     ap.add_argument('--ajuste-filamento', action='append', default=[], metavar='CHAVE=VALOR',
                     help='sobrescreve no filamento (ex.: hot_plate_temp=78)')
     ap.add_argument('--nome-processo', default=None, help='nome do processo gravado no projeto')
+    ap.add_argument('--nome-filamento', default=None,
+                    help='nome do filamento no projeto (use o do perfil salvo quando ele receber os mesmos ajustes)')
     ap.add_argument('--suporte', action='store_true', help='suporte em árvore, só na mesa')
     ap.add_argument('--mesa', default='High Temp Plate', help='tipo de mesa (define a temperatura usada)')
     ap.add_argument('--sem-fatiar', action='store_true')
@@ -120,7 +122,7 @@ def main(argv=None):
     maq = preparar(perfis, 'machine', a.impressora)
     proc = preparar(perfis, 'process', a.processo, ajustes, a.nome_processo)
     aj_fil = {k: [v] for k, v in (x.split('=', 1) for x in a.ajuste_filamento)}  # chaves de filamento são listas
-    fil = preparar(perfis, 'filament', a.filamento, aj_fil)
+    fil = preparar(perfis, 'filament', a.filamento, aj_fil, a.nome_filamento)
     proc['compatible_printers'] = [maq['inherits'], maq['name']]
     proc['compatible_printers_condition'] = ''
     fil['compatible_printers'], fil['compatible_printers_condition'] = [], ''
