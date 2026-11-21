@@ -56,9 +56,14 @@ Cada etapa tem uma conferência; não pule nenhuma, porque cada uma pegou um err
 | Fio soldado saindo da case | rasgo aberto por cima (o fio deita depois de soldado) + alívio de tração |
 | Componente que esquenta | frestas de ventilação em cima dele |
 | Espiga de mangueira | copie a medida de uma peça que já vedou com a mesma mangueira. Nível 5/16" (furo ~8): corpo Ø8,2, anéis em rampa Ø9,0 → Ø8,2 em 1,5 mm, furo Ø6 (testado). Encaixe com a ponta em água quente |
+| Dobradiça de tampa | o pino não define a altura: furo **oval na peça móvel**. Furo deitado cede 0,1–0,2 mm, e a alavanca multiplica (0,2 mm a 4 mm da borda → ~3 mm de fresta a 65 mm) |
+| Capa/tampa que encaixa por cima | lábio de ≥5 mm dentro da parede com **costelas de pressão** (1 mm de largura, 0,3 mm de aperto, rampa de entrada); lábio de 1,5 mm com folga cai |
+| Bomba fora do reservatório (sifão) | nenhuma junta acima da água (puxa ar e perde a escorva); tubo rígido com encaixe abaixo do nível mínimo + válvula de pé (disco de borracha solto em câmara) |
 
 **Esforço:** faça a conta à mão quando houver carga (peso, alavanca, momento ÷ braço, σ = M / (b·t²/6)).
 Para PETG entre camadas, mire em ≤ 1/10 de ~20 MPa se a carga for contínua e na água (fluência).
+
+**Motor:** respeite a tensão nominal (FF-180 de 3,2 V em 5 V esquentou muito). Peça girando em balanço: teste sempre na água, nunca a seco.
 
 **Material pelo ambiente:** bancada → PETG; dentro de carro ou no sol → ASA (PETG amolece perto de 80 °C).
 

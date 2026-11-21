@@ -8,7 +8,8 @@ com bomba centrífuga impressa movida por um motor DC **FF-180PA (3,2 V)**, da f
 |---|---|---|---|---|---|
 | 1 | `3mf/Mesa1_Sump.3mf` | Sump (185 × 91 × 80 mm) | ~5h55 | ~180 g | árvore, só na mesa (garras, bica, dobradiça) |
 | 2 | `3mf/Mesa2_Tampa_Capa_Cesto.3mf` | Tampa e capa (viradas), cesto de mídia | ~2h55 | ~105 g | não |
-| 3 | `3mf/Mesa3_Bomba.3mf` | Base da voluta, torre, rotor, adaptador com placa separadora, ponteira | ~3h20 | ~62 g | não |
+| 3 | `3mf/Mesa3_Bomba.3mf` | Base da voluta (com encaixe do tubo e aletas), torre, rotor, adaptador com placa separadora | ~2h50 | ~56 g | não |
+| 5 | `3mf/Mesa5_Tubo_Succao_Valvula.3mf` | Tubo de sucção rígido (deitado), filtro, molde do disco da válvula | ~0h50 | ~20 g | não |
 | 4 | `3mf/Mesa4_Gabarito_Colagem.3mf` | Gabarito de colagem (2 metades) — ferramenta, 3 paredes e 15% | ~1h40 | ~41 g | não |
 
 Configuração (igual nas 3): camada 0,2, 4 paredes, 5 topo/fundo, 25% gyroid, brim 5 mm por fora,
@@ -37,9 +38,24 @@ Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `p
 - **Placa separadora:** a base do adaptador do motor vai até quase as paredes da capa (52 × 56 mm, por dentro do
   degrau interno da capa) e separa o ar úmido do compartimento da bomba do espaço do motor, que respira pelas frestas
   da capa. Recorte em U para a mangueira entrar de lado; o fio passa por cima da placa até o rasgo de trás.
-- **Espigas** (base da bomba e ponteira): corpo Ø8,2, anéis em rampa Ø9,0, furo Ø6 — medida de uma peça anterior que
-  vedou com a mangueira de nível 5/16". Para encaixar, ponta da mangueira 30 s em água quente.
-- **Tampa** com dobradiça (pino de filamento 1,75 mm) que abre até 100°; **capa** do motor sai para cima.
+- **Sucção rígida (2ª versão):** a mangueira deu lugar a um tubo de PETG de 10 × 10 mm (canal 7 × 7) que desce no
+  aquário, passa por cima do vidro e da parede do sump pelo rasgo da capa e encaixa na base **abaixo do nível mínimo da
+  água**. Sem junta acima d'água, o sifão não puxa ar. Na ponta do aquário, **válvula de pé**: disco de câmara de ar de
+  bicicleta (Ø11, cortado com o molde) solto numa câmara sobre uma sede de Ø6,5 — abre ao puxar, fecha quando a bomba
+  para e o tubo continua cheio. O disco entra dobrado pelo furo da sede. Filtro encaixa embaixo.
+- **Aletas** na base: travam a bomba no compartimento (0,5 mm das paredes), junto com o encaixe do tubo.
+- **Tampa** com dobradiça (pino de filamento 1,75 mm) que abre até 100°; furos do pino **ovais** na tampa (ver abaixo).
+- **Capa** do motor sai para cima; lábio de 5,5 mm com 8 **costelas de pressão** (0,3 mm de aperto) para não cair.
+
+## Resultado do 1º teste (impresso e montado) e o que mudou
+| Observado | Causa | Mudança |
+|---|---|---|
+| Tampa não fechava na frente | pino forçava a traseira (furos impressos deitados cedem ~0,1–0,2 mm); a 4 mm da borda, isso levanta ~3 mm a 65 mm na frente | furo oval na tampa (0,8 mm para baixo); nas já impressas, broca de 2,5 mm só na tampa |
+| Capa frouxa, caía | lábio de 1,5 mm com 0,3 mm de folga | lábio de 5,5 mm + costelas de pressão |
+| Bomba não voltava após queda de energia | sifão: junta da espiga acima d'água puxava ar | tubo rígido sem juntas acima d'água + válvula de pé |
+| Bomba bamba no compartimento | nada a prendia | aletas + encaixe do tubo |
+| Barulho e batida de 0–2 mm a seco | rotor de ~60 mm em balanço | na água estabiliza e fica quase silencioso; nunca ligar a seco |
+| Motor muito quente | FF-180 de 3,2 V ligado em 5 V | usar ~3,3 V |
 
 ## Montagem
 1. Base da bomba no compartimento da bomba (à esquerda); mangueira de sucção na espiga.
