@@ -108,8 +108,12 @@ Armadilhas da API:
   Grande e plana no meio = ponte/suporte; poucos mm² = degrau desprezível.
 
 ## 5. Projeto do Orca (.3mf)
-Agrupe por mesa (cama 220×220 na Ender-3 V3 KE): peça grande sozinha; peças pequenas e altas numa mesa
-própria (se uma soltar, perde só ela). Mesmas configurações em tudo; o suporte é a exceção, só onde precisa.
+**Menor número de mesas possível** (cama 220 × 220 × 245 na Ender-3 V3 KE): tente primeiro todas as peças numa mesa
+e confira que todas foram fatiadas (`pecas_fatiadas` no resumo; o script avisa e sai com código 2 se faltou alguma).
+Separe só quando não couber, quando as configurações precisarem ser diferentes (suporte numa peça, paredes ou
+preenchimento diferentes) ou quando o usuário pedir. O risco de uma peça soltar e arruinar as outras é só uma nota
+para o usuário, não motivo padrão para separar. Se juntar obrigar uma peça a usar configuração mais pesada (ex.: gabarito com
+4 paredes em vez de 3), diga a diferença de tempo de impressão em uma linha. Já impresso e aprovado: não reimprima; gere mesa só com o que mudou.
 
 ```
 python scripts/orca_projeto.py --impressora "<perfil>" --filamento "<perfil>" --processo "<perfil>" \

@@ -4,15 +4,17 @@ Filtro (sump) que fica pendurado do lado de fora de um aquário de 25 × 12,5 ×
 com bomba centrífuga impressa movida por um motor DC **FF-180PA (3,2 V)**, da família do 130. Em PETG.
 
 ## Peças e mesas
+Regra: **menor número de mesas** (cama 220 × 220). Tudo coube em duas:
+
 | Mesa | Arquivo | Peças | Tempo | PETG | Suporte |
 |---|---|---|---|---|---|
-| 1 | `3mf/Mesa1_Sump.3mf` | Sump (185 × 91 × 80 mm) | ~5h55 | ~180 g | árvore, só na mesa (garras, bica, dobradiça) |
-| 2 | `3mf/Mesa2_Tampa_Capa_Cesto.3mf` | Tampa e capa (viradas), cesto de mídia | ~2h55 | ~105 g | não |
-| 3 | `3mf/Mesa3_Bomba.3mf` | Base da voluta (com encaixe do tubo e aletas), torre, rotor, adaptador com placa separadora | ~2h50 | ~56 g | não |
-| 5 | `3mf/Mesa5_Tubo_Succao_Valvula.3mf` | Tubo de sucção rígido (deitado), filtro, molde do disco da válvula | ~0h50 | ~20 g | não |
-| 4 | `3mf/Mesa4_Gabarito_Colagem.3mf` | Gabarito de colagem (2 metades) — ferramenta, 3 paredes e 15% | ~1h40 | ~41 g | não |
+| 1 | `3mf/Mesa1_Sump_Gabarito.3mf` | Sump (185 × 91 × 80 mm) + as 2 metades do gabarito de colagem | ~8h10 | ~231 g | árvore, só na mesa e só onde precisa (garras, bica, dobradiça) |
+| 2 | `3mf/Mesa2_Demais_Pecas.3mf` | Tampa e capa (viradas), cesto, base da bomba, torre, rotor, adaptador, tubo de sucção (deitado), filtro, molde do disco | ~6h35 | ~183 g | não |
 
-Configuração (igual nas 3): camada 0,2, 4 paredes, 5 topo/fundo, 25% gyroid, brim 5 mm por fora,
+Juntar o gabarito ao sump faz ele sair com 4 paredes e 25% (em mesa própria seria 3 e 15%, ~1h a menos de impressão),
+mas economiza uma mesa inteira para acompanhar.
+
+Configuração (igual nas duas): camada 0,2, 4 paredes, 5 topo/fundo, 25% gyroid, brim 5 mm por fora,
 bico 240/235 °C, mesa 78 °C (High Temp Plate), ventoinha desligada nas 3 primeiras camadas e 50% depois.
 Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `python gerar_mesas.py`.
 

@@ -90,6 +90,7 @@ def resumo(caminho_3mf):
         r['mesa_gcode'] = (re.findall(r'\nM190 S(\d+)', gc) or ['?'])[0]
         r['bico_gcode'] = (re.findall(r'\nM109 S(\d+)', gc) or ['?'])[0]
         r['linhas_de_suporte'] = len(re.findall(r';TYPE:Support', gc))
+        r['pecas_fatiadas'] = len(re.findall(r'<object identify_id', info))
     return r
 
 
@@ -158,8 +159,12 @@ def main(argv=None):
     print(os.path.basename(saida))
     for t, x in zip(('processo', 'filamento', 'impressora'), (listas[0], listas[1], listas[-1])):
         print(f'  alterado em relação ao sistema ({t}): {", ".join(x) or "nada"}')
-    for k, v in resumo(saida).items():
+    res = resumo(saida)
+    for k, v in res.items():
         print(f'  {k}: {v}')
+    if 'pecas_fatiadas' in res and res['pecas_fatiadas'] < len(a.stls):
+        print(f'AVISO: só {res["pecas_fatiadas"]} de {len(a.stls)} peças couberam na mesa; divida em mais mesas.')
+        return 2
     if a.abrir:
         abrir_no_orca(saida)
     return 0
