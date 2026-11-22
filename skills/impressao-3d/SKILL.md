@@ -31,6 +31,8 @@ Cada etapa tem uma conferência; não pule nenhuma, porque cada uma pegou um err
 | Situação | Regra |
 |---|---|
 | Encaixe em peça rígida **bem medida** (outra impressa, placa, motor medido) | 0,2 mm de folga por lado |
+| Encaixe deslizante entre **duas peças impressas** (tubo em soquete, bocal) | 0,2 mm por lado e parede ≥ 2 mm em volta; 0,1 por lado travou e precisou lixar, e a parede de 1,5 mm quebrou |
+| Degrau por dentro de peça oca (bocal sobre gaiola, soquete sobre canal) | a parede de cima precisa apoiar na de baixo: funil a 45° ou preencher até a mesa; confira com `stl_balancos.py` antes de gerar a mesa |
 | Encaixe em medida que **varia ou não foi confirmada** (vidro, motor ainda sem medir) | 0,5 mm por lado |
 | Furo para colar eixo com epóxi | +0,1 mm por lado sobre o eixo (ex.: eixo Ø2,0 → furo Ø2,2) |
 | Acoplar peça no eixo de motor reaproveitado | use a bucha/polia que já vem no eixo se for centrada (mais área de cola); parte fora de centro: corte e ligue o motor para ver se a vibração sumiu |

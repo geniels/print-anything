@@ -58,6 +58,9 @@ Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `p
 | Bomba bamba no compartimento | nada a prendia | aletas + encaixe do tubo |
 | Barulho e batida de 0–2 mm a seco | rotor de ~60 mm em balanço | na água estabiliza e fica quase silencioso; nunca ligar a seco |
 | Motor muito quente | FF-180 de 3,2 V ligado em 5 V | usar ~3,3 V |
+| Tubo no encaixe da base e filtro no bocal só entraram lixando; parede frágil danificou | 0,1 mm de folga por lado entre duas peças impressas | 0,2 por lado (furo 10,4; bocal do filtro 13,1) e bloco do encaixe 14,4 (parede 2 mm) |
+| Bocal do filtro e cantos do encaixe da base saíram com fios soltos | o bocal estava solto no ar sobre a gaiola oca; os cantos do encaixe, 14 mm no ar | funil a 45° no filtro; encaixe da base preenchido até a mesa |
+| Em 3 V (2ª versão): vazão ~3× a da 1ª | tubo rígido + válvula de pé | — |
 
 ## Montagem
 1. Base da bomba no compartimento da bomba (à esquerda); mangueira de sucção na espiga.
