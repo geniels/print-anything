@@ -10,7 +10,7 @@ Regra: **menor número de mesas** (cama 220 × 220), separando só quando a conf
 |---|---|---|---|---|---|
 | 1 | `3mf/Mesa1_Sump_Gabarito.3mf` | Sump (185 × 91 × 80 mm) + as 2 metades do gabarito de colagem | ~8h12 | ~231 g | suporte em árvore, só na mesa e só onde precisa (garras, bica, dobradiça) |
 | 2 | `3mf/Mesa2_Demais_Pecas.3mf` | Tampa e capa (viradas), cesto, base da bomba, torre, rotor, adaptador, tubo de sucção (deitado), molde do disco | ~6h36 | ~184 g | — |
-| 3 | `3mf/Mesa3_Filtro_Valvula.3mf` | Filtro com a sede da válvula de pé | ~0h19 | ~3 g | ironing, para a sede ficar lisa |
+| 3 | `3mf/Mesa3_Filtro_Valvula.3mf` | Filtro com a sede da válvula de pé | ~0h20 | ~3 g | ironing, para a sede ficar lisa |
 
 Juntar o gabarito ao sump faz ele sair com 4 paredes e 25% (em mesa própria seria 3 e 15%, ~1h a menos de impressão),
 mas economiza uma mesa inteira para acompanhar. Já o filtro fica separado: com ele, o ironing valeria para a Mesa 2
@@ -44,7 +44,7 @@ Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `p
   da capa. Recorte em U para a mangueira entrar de lado; o fio passa por cima da placa até o rasgo de trás.
 - **Sucção rígida (2ª versão):** a mangueira deu lugar a um tubo de PETG de 10 × 10 mm (canal 7 × 7) que desce no
   aquário, passa por cima do vidro e da parede do sump pelo rasgo da capa e encaixa na base **abaixo do nível mínimo da
-  água**. Sem junta acima d'água, o sifão não puxa ar. Na ponta do aquário, **válvula de pé no filtro** (3ª versão): o bocal do filtro tem no topo a **sede Ø7 impressa em pé** (topo liso, com ironing) e 4 colunas nos cantos que centralizam o disco de câmara de ar (Ø11, cortado com o molde) e o seguram 2 mm abaixo do teto. O disco vai solto sobre a sede, com a curvatura para cima, e o filtro encaixa no bocal do tubo. A sede antiga do tubo (impressa deitada, com linhas de camada) vazava.
+  água**. Sem junta acima d'água, o sifão não puxa ar. Na ponta do aquário, **válvula de pé no filtro** (3ª versão): o bocal do filtro tem no topo a **sede Ø7 impressa em pé** (topo liso, com ironing) e 4 cantos maciços que centralizam o disco de câmara de ar (Ø11, cortado com o molde) e, com um lábio a 45°, o seguram abaixo do teto (sobem até ~2,6 mm). Menor passagem dentro da válvula: ~45 mm² em volta do disco, acima do furo Ø6,5 do tubo (33 mm²), que continua sendo o limite. O disco vai solto sobre a sede, com a curvatura para cima, e o filtro encaixa no bocal do tubo. A sede antiga do tubo (impressa deitada, com linhas de camada) vazava.
   bicicleta (Ø11, cortado com o molde) solto numa câmara sobre uma sede de Ø6,5 — abre ao puxar, fecha quando a bomba
   para e o tubo continua cheio. O disco entra dobrado pelo furo da sede. Filtro encaixa embaixo.
 - **Aletas** na base: travam a bomba no compartimento (0,5 mm das paredes), junto com o encaixe do tubo.
@@ -64,6 +64,7 @@ Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `p
 | Bocal do filtro e cantos do encaixe da base saíram com fios soltos | o bocal estava solto no ar sobre a gaiola oca; os cantos do encaixe, 14 mm no ar | funil a 45° no filtro; encaixe da base preenchido até a mesa |
 | Em 3 V (2ª versão): vazão ~3× a da 1ª | tubo rígido + válvula de pé | — |
 | Cesto: ninho de fios no começo do piso (2 impressões), depois a impressora se recuperou | barras do piso com 1,95 mm de balanço de cada lado das costelas, 76 mm de comprimento | chanfro 45° sob as barras (canais e fendas continuam abertos) |
+| Garrinhas da válvula (colunas de 2 × 2 mm com dedo) quebraram | coluna fina com balanço na ponta | cantos maciços em triângulo com lábio a 45° |
 | Válvula de pé deixava a água descer | sede impressa deitada (sulcos das camadas) e disco curvo | sede nova no filtro, impressa em pé com ironing; disco com a barriga para cima |
 
 ## Montagem
