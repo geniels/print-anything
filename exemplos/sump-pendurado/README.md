@@ -4,17 +4,19 @@ Filtro (sump) que fica pendurado do lado de fora de um aquário de 25 × 12,5 ×
 com bomba centrífuga impressa movida por um motor DC **FF-180PA (3,2 V)**, da família do 130. Em PETG.
 
 ## Peças e mesas
-Regra: **menor número de mesas** (cama 220 × 220). Tudo coube em duas:
+Regra: **menor número de mesas** (cama 220 × 220), separando só quando a configuração precisa ser diferente:
 
-| Mesa | Arquivo | Peças | Tempo | PETG | Suporte |
+| Mesa | Arquivo | Peças | Tempo | PETG | Diferença |
 |---|---|---|---|---|---|
-| 1 | `3mf/Mesa1_Sump_Gabarito.3mf` | Sump (185 × 91 × 80 mm) + as 2 metades do gabarito de colagem | ~8h10 | ~231 g | árvore, só na mesa e só onde precisa (garras, bica, dobradiça) |
-| 2 | `3mf/Mesa2_Demais_Pecas.3mf` | Tampa e capa (viradas), cesto, base da bomba, torre, rotor, adaptador, tubo de sucção (deitado), filtro, molde do disco | ~6h35 | ~183 g | não |
+| 1 | `3mf/Mesa1_Sump_Gabarito.3mf` | Sump (185 × 91 × 80 mm) + as 2 metades do gabarito de colagem | ~8h12 | ~231 g | suporte em árvore, só na mesa e só onde precisa (garras, bica, dobradiça) |
+| 2 | `3mf/Mesa2_Demais_Pecas.3mf` | Tampa e capa (viradas), cesto, base da bomba, torre, rotor, adaptador, tubo de sucção (deitado), molde do disco | ~6h31 | ~183 g | — |
+| 3 | `3mf/Mesa3_Filtro_Valvula.3mf` | Filtro com a sede da válvula de pé | ~0h19 | ~3 g | ironing, para a sede ficar lisa |
 
 Juntar o gabarito ao sump faz ele sair com 4 paredes e 25% (em mesa própria seria 3 e 15%, ~1h a menos de impressão),
-mas economiza uma mesa inteira para acompanhar.
+mas economiza uma mesa inteira para acompanhar. Já o filtro fica separado: com ele, o ironing valeria para a Mesa 2
+inteira (~2h a mais), contra uma mesa de 19 minutos.
 
-Configuração (igual nas duas): camada 0,2, 4 paredes, 5 topo/fundo, 25% gyroid, brim 5 mm por fora,
+Configuração (igual nas três, fora o suporte e o ironing): camada 0,2, 4 paredes, 5 topo/fundo, 25% gyroid, brim 5 mm por fora,
 bico 240/235 °C, mesa 78 °C (High Temp Plate), ventoinha desligada nas 3 primeiras camadas e 50% depois.
 Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `python gerar_mesas.py`.
 
