@@ -9,7 +9,7 @@ Regra: **menor número de mesas** (cama 220 × 220), separando só quando a conf
 | Mesa | Arquivo | Peças | Tempo | PETG | Diferença |
 |---|---|---|---|---|---|
 | 1 | `3mf/Mesa1_Sump_Gabarito.3mf` | Sump (185 × 91 × 80 mm) + as 2 metades do gabarito de colagem | ~8h12 | ~231 g | suporte em árvore, só na mesa e só onde precisa (garras, bica, dobradiça) |
-| 2 | `3mf/Mesa2_Demais_Pecas.3mf` | Tampa e capa (viradas), cesto, base da bomba, torre, rotor, adaptador, tubo de sucção (deitado), molde do disco | ~6h31 | ~183 g | — |
+| 2 | `3mf/Mesa2_Demais_Pecas.3mf` | Tampa e capa (viradas), cesto, base da bomba, torre, rotor, adaptador, tubo de sucção (deitado), molde do disco | ~6h36 | ~184 g | — |
 | 3 | `3mf/Mesa3_Filtro_Valvula.3mf` | Filtro com a sede da válvula de pé | ~0h19 | ~3 g | ironing, para a sede ficar lisa |
 
 Juntar o gabarito ao sump faz ele sair com 4 paredes e 25% (em mesa própria seria 3 e 15%, ~1h a menos de impressão),
@@ -63,6 +63,7 @@ Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `p
 | Tubo no encaixe da base e filtro no bocal só entraram lixando; parede frágil danificou | 0,1 mm de folga por lado entre duas peças impressas | 0,2 por lado (furo 10,4; bocal do filtro 13,1) e bloco do encaixe 14,4 (parede 2 mm) |
 | Bocal do filtro e cantos do encaixe da base saíram com fios soltos | o bocal estava solto no ar sobre a gaiola oca; os cantos do encaixe, 14 mm no ar | funil a 45° no filtro; encaixe da base preenchido até a mesa |
 | Em 3 V (2ª versão): vazão ~3× a da 1ª | tubo rígido + válvula de pé | — |
+| Cesto: ninho de fios no começo do piso (2 impressões), depois a impressora se recuperou | barras do piso com 1,95 mm de balanço de cada lado das costelas, 76 mm de comprimento | chanfro 45° sob as barras (canais e fendas continuam abertos) |
 | Válvula de pé deixava a água descer | sede impressa deitada (sulcos das camadas) e disco curvo | sede nova no filtro, impressa em pé com ironing; disco com a barriga para cima |
 
 ## Montagem
