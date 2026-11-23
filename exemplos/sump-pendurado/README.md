@@ -42,7 +42,7 @@ Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `p
   da capa. Recorte em U para a mangueira entrar de lado; o fio passa por cima da placa até o rasgo de trás.
 - **Sucção rígida (2ª versão):** a mangueira deu lugar a um tubo de PETG de 10 × 10 mm (canal 7 × 7) que desce no
   aquário, passa por cima do vidro e da parede do sump pelo rasgo da capa e encaixa na base **abaixo do nível mínimo da
-  água**. Sem junta acima d'água, o sifão não puxa ar. Na ponta do aquário, **válvula de pé**: disco de câmara de ar de
+  água**. Sem junta acima d'água, o sifão não puxa ar. Na ponta do aquário, **válvula de pé no filtro** (3ª versão): o bocal do filtro tem no topo a **sede Ø7 impressa em pé** (topo liso, com ironing) e 4 colunas nos cantos que centralizam o disco de câmara de ar (Ø11, cortado com o molde) e o seguram 2 mm abaixo do teto. O disco vai solto sobre a sede, com a curvatura para cima, e o filtro encaixa no bocal do tubo. A sede antiga do tubo (impressa deitada, com linhas de camada) vazava.
   bicicleta (Ø11, cortado com o molde) solto numa câmara sobre uma sede de Ø6,5 — abre ao puxar, fecha quando a bomba
   para e o tubo continua cheio. O disco entra dobrado pelo furo da sede. Filtro encaixa embaixo.
 - **Aletas** na base: travam a bomba no compartimento (0,5 mm das paredes), junto com o encaixe do tubo.
@@ -61,6 +61,7 @@ Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `p
 | Tubo no encaixe da base e filtro no bocal só entraram lixando; parede frágil danificou | 0,1 mm de folga por lado entre duas peças impressas | 0,2 por lado (furo 10,4; bocal do filtro 13,1) e bloco do encaixe 14,4 (parede 2 mm) |
 | Bocal do filtro e cantos do encaixe da base saíram com fios soltos | o bocal estava solto no ar sobre a gaiola oca; os cantos do encaixe, 14 mm no ar | funil a 45° no filtro; encaixe da base preenchido até a mesa |
 | Em 3 V (2ª versão): vazão ~3× a da 1ª | tubo rígido + válvula de pé | — |
+| Válvula de pé deixava a água descer | sede impressa deitada (sulcos das camadas) e disco curvo | sede nova no filtro, impressa em pé com ironing; disco com a barriga para cima |
 
 ## Montagem
 1. Base da bomba no compartimento da bomba (à esquerda); mangueira de sucção na espiga.
