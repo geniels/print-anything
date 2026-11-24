@@ -29,9 +29,9 @@ Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `p
   em ponta + anel do motor) é presa por 3 parafusos M3. O rotor sai por cima depois de tirar a torre.
 - **Motor (medido):** corpo 20 × 15 × 31 mm, anel da frente Ø5,7 × 2, saliência traseira 3 mm, terminais +4,5 mm.
   foi cortado e o **cilindro virou o acoplamento**. Alimentar com ~3,3 V (conversor de 5 V), não 5 V direto.
-- **Rotor em eixo fixo (3ª versão):** um **raio de bicicleta de inox Ø2 × 57 mm** fica colado num pino da base
-  (furo Ø2,1, 16 mm de fundo) que sobe pelo olho da voluta. O rotor (6 pás sob um disco de Ø30, eixo Ø10, cone
-  anti-respingo) gira nele por um furo Ø2,4 de 42 mm e fica apoiado no topo do pino, com as pás a 0,95 mm do fundo.
+- **Rotor em eixo fixo (3ª versão):** um **raio de bicicleta de inox Ø1,8 × 57 mm** fica colado num pino da base
+  (furo Ø1,9, 16 mm de fundo) que sobe pelo olho da voluta. O rotor (6 pás sob um disco de Ø30, eixo Ø10, cone
+  anti-respingo) gira nele por um furo Ø2,2 de 42 mm e fica apoiado no topo do pino, com as pás a 0,95 mm do fundo.
   O motor só gira o rotor: um **acionador** colado com epóxi no cilindro de latão do eixo (Ø5 × 9; o pino fora de
   centro, de máquina de cortar cabelo, foi cortado) desce uma lâmina de 2,4 × 7,5 mm num rasgo de 3,4 mm no topo do
   rotor, com 0,5 mm de folga de cada lado e 1 mm em cima e embaixo. Assim o motor torto não empurra o rotor.
@@ -72,8 +72,8 @@ Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `p
 
 ## Montagem
 1. Base da bomba no compartimento da bomba (à esquerda); mangueira de sucção na espiga.
-2. Eixo: corte 57 mm da parte reta de um raio de bicicleta de inox, lixe as pontas e cole no furo do pino da base
-   com epóxi, bem em pé. Rotor no eixo (pás para baixo; deve girar solto, se pegar passe uma broca de 2,5 mm).
+2. Eixo: corte 57 mm de um raio de bicicleta de inox a partir da ponta com rosca, lixe o corte e rosqueie a ponta
+   com rosca no furo do pino da base com epóxi (devagar, com alicate), bem em pé. Rotor no eixo (pás para baixo; deve girar solto, se pegar passe uma broca de 2,2 mm).
    Torre por cima: 3 × M3 ×8 ou ×10 inox.
 3. Acionador: epóxi no latão do motor, encaixe o acionador até o fundo e deixe curar com o motor em pé.
    Motor no berço do adaptador (gota de cola quente); desça o conjunto pela torre com a lâmina entrando no rasgo do
@@ -84,7 +84,7 @@ Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `p
 ## Material
 - 6 parafusos M3 ×8 ou ×10 de inox (rosca direto no plástico, furo-guia Ø2,5).
 - Filamento de 1,75 mm para o pino da dobradiça.
-- Raio de bicicleta de inox Ø2 (eixo do rotor, 57 mm) e epóxi.
+- Raio de bicicleta de inox Ø1,8 (eixo do rotor, 57 mm a partir da ponta com rosca) e epóxi.
 - Mangueira de nível de pedreiro 5/16" (8 mm interno).
 - Motor DC 130 (as medidas do berço são as típicas; confira com o motor real).
 
