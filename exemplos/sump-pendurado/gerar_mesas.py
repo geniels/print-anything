@@ -28,10 +28,10 @@ FILAMENTO = ['nozzle_temperature=235', 'nozzle_temperature_initial_layer=240',
              'fan_min_speed=50', 'fan_max_speed=50', 'close_fan_the_first_x_layers=3',
              'filament_max_volumetric_speed=28']
 MESAS = [
-    # menor número de mesas: o sump precisa de suporte (o gabarito não tem balanço, então não ganha suporte)
-    ('Mesa1_Sump_Gabarito.3mf', True, ['M1_Sump.stl', 'M4_Gabarito_Colagem_A.stl', 'M4_Gabarito_Colagem_B.stl']),
+    # o sump fica sozinho: só ele precisa de suporte
+    ('Mesa1_Sump.3mf', True, ['M1_Sump.stl']),
     ('Mesa2_Demais_Pecas.3mf', False, ['M2_Tampa_Sump_virada.stl', 'M2_Capa_Bomba_virada.stl', 'M2_Cesto_Midia.stl',
-                                       'M3_Bomba_Base_Voluta.stl', 'M3_Bomba_Torre.stl', 'M3_Bomba_Rotor.stl',
+                                       'M3_Bomba_Base_Voluta.stl', 'M3_Bomba_Torre.stl', 'M3_Bomba_Rotor.stl', 'M3_Bomba_Acionador_virado.stl',
                                        'M3_Adaptador_Motor.stl', 'M5_Tubo_Succao_deitado.stl', 'M5_Molde_Disco_Borracha.stl']),
     # só o filtro precisa de ironing (sede da válvula lisa); na Mesa2 o ironing custaria ~2h a mais
     ('Mesa3_Filtro_Valvula.3mf', False, ['M5_Filtro_Succao.stl']),

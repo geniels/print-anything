@@ -8,12 +8,11 @@ Regra: **menor número de mesas** (cama 220 × 220), separando só quando a conf
 
 | Mesa | Arquivo | Peças | Tempo | PETG | Diferença |
 |---|---|---|---|---|---|
-| 1 | `3mf/Mesa1_Sump_Gabarito.3mf` | Sump (185 × 91 × 80 mm) + as 2 metades do gabarito de colagem | ~8h12 | ~231 g | suporte em árvore, só na mesa e só onde precisa (garras, bica, dobradiça) |
-| 2 | `3mf/Mesa2_Demais_Pecas.3mf` | Tampa e capa (viradas), cesto, base da bomba, torre, rotor, adaptador, tubo de sucção (deitado), molde do disco | ~6h36 | ~184 g | — |
+| 1 | `3mf/Mesa1_Sump.3mf` | Sump (185 × 91 × 80 mm) | ~5h56 | ~180 g | suporte em árvore, só na mesa e só onde precisa (garras, bica, dobradiça) |
+| 2 | `3mf/Mesa2_Demais_Pecas.3mf` | Tampa e capa (viradas), cesto, base da bomba, torre, rotor, acionador (virado), adaptador, tubo de sucção (deitado), molde do disco | ~6h39 | ~185 g | — |
 | 3 | `3mf/Mesa3_Filtro_Valvula.3mf` | Filtro com a sede da válvula de pé | ~0h20 | ~3 g | ironing, para a sede ficar lisa |
 
-Juntar o gabarito ao sump faz ele sair com 4 paredes e 25% (em mesa própria seria 3 e 15%, ~1h a menos de impressão),
-mas economiza uma mesa inteira para acompanhar. Já o filtro fica separado: com ele, o ironing valeria para a Mesa 2
+O sump fica sozinho porque só ele precisa de suporte. Já o filtro fica separado: com ele, o ironing valeria para a Mesa 2
 inteira (~2h a mais), contra uma mesa de 19 minutos.
 
 Configuração (igual nas três, fora o suporte e o ironing): camada 0,2, 4 paredes, 5 topo/fundo, 25% gyroid, brim 5 mm por fora,
@@ -29,13 +28,16 @@ Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `p
 - **Bomba:** a base (voluta) fica no fundo do compartimento; a torre (tampa da voluta + tubo com janelas
   em ponta + anel do motor) é presa por 3 parafusos M3. O rotor sai por cima depois de tirar a torre.
 - **Motor (medido):** corpo 20 × 15 × 31 mm, anel da frente Ø5,7 × 2, saliência traseira 3 mm, terminais +4,5 mm.
-  No eixo vinha um cilindro de latão Ø5 × 9 mm com um pino fora de centro (era de máquina de cortar cabelo): o pino
   foi cortado e o **cilindro virou o acoplamento**. Alimentar com ~3,3 V (conversor de 5 V), não 5 V direto.
-- **Rotor:** 6 pás sob um disco de Ø30; eixo de **Ø10** (era Ø7 × 57 mm e balançaria ao imprimir) com encaixe
-  **Ø5,2 × 12 mm** que abraça o latão, colado com **epóxi**; cone anti-respingo logo acima da água.
-- **Gabarito de colagem:** o rotor fica pendurado no motor (~60 mm em balanço); colado torto, a ponta bate. O gabarito
-  (2 metades com pinos) segura o motor pelo anel da frente e o eixo do rotor com 0,1 mm de folga, com as pás apoiadas
-  na altura da bomba. A cola cura com o conjunto **em pé** (motor em cima). Passe vaselina por dentro do gabarito.
+- **Rotor em eixo fixo (3ª versão):** um **raio de bicicleta de inox Ø2 × 57 mm** fica colado num pino da base
+  (furo Ø2,1, 16 mm de fundo) que sobe pelo olho da voluta. O rotor (6 pás sob um disco de Ø30, eixo Ø10, cone
+  anti-respingo) gira nele por um furo Ø2,4 de 42 mm e fica apoiado no topo do pino, com as pás a 0,95 mm do fundo.
+  O motor só gira o rotor: um **acionador** colado com epóxi no cilindro de latão do eixo (Ø5 × 9; o pino fora de
+  centro, de máquina de cortar cabelo, foi cortado) desce uma lâmina de 2,4 × 7,5 mm num rasgo de 3,4 mm no topo do
+  rotor, com 0,5 mm de folga de cada lado e 1 mm em cima e embaixo. Assim o motor torto não empurra o rotor.
+  Alimentar com ~3,3 V (conversor de 5 V), não 5 V direto.
+  Antes (2ª versão) o rotor era colado no latão e ficava ~60 mm pendurado, com gabarito de colagem; trepidava e
+  raspava na saia da voluta (0,55 mm de folga), mesmo com calços.
 - **Fixações (intenção):** torre na base com 3 × M3 (orelhas Ø3,4, furo-guia Ø2,5 nas colunas); adaptador na torre
   com 3 × M3; motor no berço por pressão (0,2 mm por lado, medida confirmada) + gota de cola quente; furo Ø6,1 centra
   o anel da frente. Capa 5 mm mais alta que no 1º desenho: 4,5 mm livres acima dos terminais para a solda.
@@ -64,21 +66,25 @@ Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `p
 | Bocal do filtro e cantos do encaixe da base saíram com fios soltos | o bocal estava solto no ar sobre a gaiola oca; os cantos do encaixe, 14 mm no ar | funil a 45° no filtro; encaixe da base preenchido até a mesa |
 | Em 3 V (2ª versão): vazão ~3× a da 1ª | tubo rígido + válvula de pé | — |
 | Cesto: ninho de fios no começo do piso (2 impressões), depois a impressora se recuperou | barras do piso com 1,95 mm de balanço de cada lado das costelas, 76 mm de comprimento | chanfro 45° sob as barras (canais e fendas continuam abertos) |
+| Rotor trepidando e raspando na saia da voluta, mesmo com calços (2ª versão) | rotor colado no motor, ~60 mm em balanço; 0,55 mm de folga até o fundo | eixo fixo (raio de bicicleta) na base + acionador de lâmina com folga; folga 0,95 mm |
 | Garrinhas da válvula (colunas de 2 × 2 mm com dedo) quebraram | coluna fina com balanço na ponta | cantos maciços em triângulo com lábio a 45° |
 | Válvula de pé deixava a água descer | sede impressa deitada (sulcos das camadas) e disco curvo | sede nova no filtro, impressa em pé com ironing; disco com a barriga para cima |
 
 ## Montagem
 1. Base da bomba no compartimento da bomba (à esquerda); mangueira de sucção na espiga.
-2. Rotor na câmara (pás para baixo), torre por cima: 3 × M3 ×8 ou ×10 inox.
-3. Colagem: lixe o latão, epóxi no encaixe do rotor, rotor e motor no gabarito (pás no fundo, motor no bolsão),
-   feche as metades com elástico e deixe curar **em pé**. Depois: motor no berço do adaptador (gota de cola quente),
-   rotor na câmara, adaptador no anel da torre com 3 × M3 inox. Motor gira **anti-horário visto de cima**.
+2. Eixo: corte 57 mm da parte reta de um raio de bicicleta de inox, lixe as pontas e cole no furo do pino da base
+   com epóxi, bem em pé. Rotor no eixo (pás para baixo; deve girar solto, se pegar passe uma broca de 2,5 mm).
+   Torre por cima: 3 × M3 ×8 ou ×10 inox.
+3. Acionador: epóxi no latão do motor, encaixe o acionador até o fundo e deixe curar com o motor em pé.
+   Motor no berço do adaptador (gota de cola quente); desça o conjunto pela torre com a lâmina entrando no rasgo do
+   rotor e prenda o adaptador com 3 × M3 inox. O rotor deve girar com folga ao mexer o motor. Gira **anti-horário visto de cima**.
 4. Cesto com a mídia no compartimento do meio. Tampa: passe o filamento de 1,75 mm nas dobradiças.
 5. Capa da bomba por cima, com o fio saindo pelo rasgo de trás.
 
 ## Material
 - 6 parafusos M3 ×8 ou ×10 de inox (rosca direto no plástico, furo-guia Ø2,5).
 - Filamento de 1,75 mm para o pino da dobradiça.
+- Raio de bicicleta de inox Ø2 (eixo do rotor, 57 mm) e epóxi.
 - Mangueira de nível de pedreiro 5/16" (8 mm interno).
 - Motor DC 130 (as medidas do berço são as típicas; confira com o motor real).
 
