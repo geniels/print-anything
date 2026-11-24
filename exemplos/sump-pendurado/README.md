@@ -30,7 +30,7 @@ Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `p
 - **Motor (medido):** corpo 20 × 15 × 31 mm, anel da frente Ø5,7 × 2, saliência traseira 3 mm, terminais +4,5 mm.
   foi cortado e o **cilindro virou o acoplamento**. Alimentar com ~3,3 V (conversor de 5 V), não 5 V direto.
 - **Rotor em eixo fixo (3ª versão):** um **raio de bicicleta de inox Ø2 × 57 mm** fica colado num pino da base
-  (furo Ø2,1, 16 mm de fundo) que sobe pelo olho da voluta. O rotor (6 pás sob um disco de Ø30, eixo Ø10, cone
+  (furo Ø2,2, 16 mm de fundo) que sobe pelo olho da voluta. O rotor (6 pás sob um disco de Ø30, eixo Ø10, cone
   anti-respingo) gira nele por um furo Ø2,4 de 42 mm e fica apoiado no topo do pino, com as pás a 0,95 mm do fundo.
   O motor só gira o rotor: um **acionador** colado com epóxi no cilindro de latão do eixo (Ø5 × 9; o pino fora de
   centro, de máquina de cortar cabelo, foi cortado) desce uma lâmina de 2,4 × 7,5 mm num rasgo de 3,4 mm no topo do
