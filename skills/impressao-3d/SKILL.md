@@ -50,6 +50,7 @@ Cada etapa tem uma conferência; não pule nenhuma, porque cada uma pegou um err
 | Placa horizontal entre hastes | não imprime no ar; use parede vertical ligando as hastes |
 | Disco largo sobre coluna estreita | saia (cilindro) por baixo com janelas para água/ar |
 | Borda que toca a mesa | chanfro 0,8–1 mm (pé de elefante), não raio |
+| Furo que nasce na mesa (eixo, pino) | chanfro 0,5 mm a 45° na boca: a 1ª camada esmagada estreitou e entortou a boca de um furo Ø2,2 e o eixo não ficou no centro |
 | Cantos verticais externos | raio R3, igual em peças que encostam (ficam com uma linha só) |
 | Parafuso M3 no plástico | furo-guia Ø2,5; rosca ≥ 6 mm (2×d); passante Ø3,4; ressalto ≥ R4 |
 | Inserto M3 de cravar a quente | furo Ø4,0–4,2, parede ≥ 2 mm em volta |
