@@ -32,6 +32,8 @@ MESAS = [
     ('Mesa1_Sump.3mf', True, ['M1_Sump.stl']),
     ('Mesa2_Demais_Pecas.3mf', False, ['M2_Tampa_Sump_virada.stl', 'M2_Capa_Bomba_virada.stl', 'M2_Cesto_Midia.stl',
                                        'M2_Tubo_Airlift_deitado.stl', 'M2_Filtro_Airlift.stl']),
+    # variante para aquário de 40 cm de altura: no lugar do tubo e do filtro da Mesa2
+    ('Extra_Airlift_Aquario_40cm.3mf', False, ['A40_Tubo_Cima_deitado.stl', 'A40_Extensao_deitada.stl', 'A40_Filtro.stl']),
 ]
 MAIS_LEVE = {}
 FILAMENTO += ['filament_retraction_length=0.8', 'filament_retraction_speed=40', 'filament_wipe=1']  # menos teia no PETG

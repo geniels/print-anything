@@ -15,6 +15,17 @@ Regra: **menor número de mesas** (cama 220 × 220), separando só quando a conf
 
 O sump fica sozinho porque só ele precisa de suporte.
 
+**Variante para aquário de 40 cm de altura** (`3mf/Extra_Airlift_Aquario_40cm.3mf`, ~1h34, ~44 g; imprime no lugar do
+tubo e do filtro da Mesa 2). O tubo inteiro teria ~37 cm e não cabe na mesa, então vai em duas partes:
+- **Tubo de cima:** o mesmo que funcionou, com a perna 40 mm mais longa. O ar entra 120 mm abaixo da água
+  (submersão ~0,73).
+- **Extensão:** 13,1 × 13,1, com canal 7 × 7. Entra 17 mm no bocal do tubo de cima (0,2 mm por lado, como o filtro) e
+  fica 4 mm abaixo do teto do bocal. Tem o bocal do filtro embaixo.
+- A emenda fica abaixo da entrada de ar, onde só passa água, e por isso não precisa vedar.
+- **Filtro:** igual ao da Mesa 2. Fica a 350 mm da borda do vidro, o que deixa ~15 mm acima de 30 mm de cascalho
+  (fundo de vidro de ~5 mm).
+- Considera o mesmo vidro de 3 mm (garras do sump) e a água até 2 cm abaixo da borda.
+
 Configuração (igual nas duas, fora o suporte): camada 0,2, 4 paredes, 5 topo/fundo, 25% gyroid, brim 5 mm por fora,
 bico 240/235 °C, mesa 78 °C (High Temp Plate), ventoinha desligada nas 3 primeiras camadas e 50% depois.
 Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `python gerar_mesas.py`.
@@ -65,7 +76,7 @@ Lição: acoplamento rígido nas duas pontas com várias peças impressas no mei
 | Cesto: ninho de fios no começo do piso (2 impressões) | barras do piso com 1,95 mm de balanço de cada lado das costelas, 76 mm de comprimento | chanfro 45° sob as barras |
 | Válvula de pé deixava a água descer; garrinhas da válvula quebraram | sede impressa deitada; colunas de 2 × 2 mm com dedo | sem válvula: o airlift não precisa |
 | Bomba centrífuga trepidava, fazia barulho e queimou um motor (v2 e v3) | desalinhamento entre motor e rotor (ver acima) | **airlift** |
-| Airlift (4ª versão) | — | **a testar**: vazão, barulho, se reinicia sozinho |
+| Airlift (4ª versão), testado | — | **funcionou** ("ficou bom") |
 
 ## Montagem
 1. Filtro no pé do tubo do airlift (encaixe por pressão).
