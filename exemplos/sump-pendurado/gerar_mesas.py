@@ -31,12 +31,9 @@ MESAS = [
     # o sump fica sozinho: só ele precisa de suporte
     ('Mesa1_Sump.3mf', True, ['M1_Sump.stl']),
     ('Mesa2_Demais_Pecas.3mf', False, ['M2_Tampa_Sump_virada.stl', 'M2_Capa_Bomba_virada.stl', 'M2_Cesto_Midia.stl',
-                                       'M3_Bomba_Base_Voluta.stl', 'M3_Bomba_Torre.stl', 'M3_Bomba_Rotor.stl', 'M3_Bomba_Acionador_virado.stl',
-                                       'M3_Adaptador_Motor.stl', 'M5_Tubo_Succao_deitado.stl', 'M5_Molde_Disco_Borracha.stl']),
-    # só o filtro precisa de ironing (sede da válvula lisa); na Mesa2 o ironing custaria ~2h a mais
-    ('Mesa3_Filtro_Valvula.3mf', False, ['M5_Filtro_Succao.stl']),
+                                       'M2_Tubo_Airlift_deitado.stl', 'M2_Filtro_Airlift.stl']),
 ]
-MAIS_LEVE = {'Mesa3_Filtro_Valvula.3mf': ['ironing_type=top']}
+MAIS_LEVE = {}
 FILAMENTO += ['filament_retraction_length=0.8', 'filament_retraction_speed=40', 'filament_wipe=1']  # menos teia no PETG
 
 os.makedirs(os.path.join(AQUI, '3mf'), exist_ok=True)
