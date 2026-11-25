@@ -22,8 +22,8 @@ tubo e do filtro da Mesa 2). O tubo inteiro teria ~37 cm e não cabe na mesa, en
 - **Extensão:** 13,1 × 13,1, com canal 7 × 7. Entra 17 mm no bocal do tubo de cima (0,2 mm por lado, como o filtro) e
   fica 4 mm abaixo do teto do bocal. Tem o bocal do filtro embaixo.
 - A emenda fica abaixo da entrada de ar, onde só passa água, e por isso não precisa vedar.
-- **Filtro:** igual ao da Mesa 2. Fica a 350 mm da borda do vidro, o que deixa ~15 mm acima de 30 mm de cascalho
-  (fundo de vidro de ~5 mm).
+- **Filtro:** igual ao da Mesa 2. Fica a 350 mm da borda do vidro, o que deixa ~17 mm acima de 30 mm de cascalho
+  (fundo de vidro de 3 mm).
 - Considera o mesmo vidro de 3 mm (garras do sump) e a água até 2 cm abaixo da borda.
 
 Configuração (igual nas duas, fora o suporte): camada 0,2, 4 paredes, 5 topo/fundo, 25% gyroid, brim 5 mm por fora,
@@ -39,7 +39,7 @@ Os `.3mf` usam só perfis de sistema da Ender-3 V3 KE + ajustes; regenere com `p
   Esperado: 1 a 3 litros de água por litro de ar → **~60–100 L/h** com a bomba de ar de 1 W.
 - **Tubo do airlift:** perna do aquário 10 × 10 mm (canal 7 × 7) com 60 mm a mais que o tubo de sucção antigo; câmara
   de 16,5 × 16,5 no pé, sem a placa antiga de Ø6,5 (era o gargalo, 33 mm²). Na face de fora, uma **nervura com canal
-  de ar Ø2,6** desce da espiga (Z +29, acima da água, aponta para +X, impressa em pé) até um furo Ø2 que solta o ar
+  de ar Ø2,6** desce da espiga (Z +29, acima da água, aponta para a esquerda, para o lado da capa; impressa em pé) até um furo Ø2 que solta o ar
   dentro do canal de água, 5 mm acima da câmara. Bolha grande sobe água melhor que bolha fina: **não usar a pedra porosa**.
   A perna do sump termina aberta em Z +10, 3 mm acima da água do sump.
 - **Sem retorno de água para a bomba de ar:** a espiga fica acima do nível do aquário, então a água no canal de ar só
@@ -77,11 +77,12 @@ Lição: acoplamento rígido nas duas pontas com várias peças impressas no mei
 | Válvula de pé deixava a água descer; garrinhas da válvula quebraram | sede impressa deitada; colunas de 2 × 2 mm com dedo | sem válvula: o airlift não precisa |
 | Bomba centrífuga trepidava, fazia barulho e queimou um motor (v2 e v3) | desalinhamento entre motor e rotor (ver acima) | **airlift** |
 | Airlift (4ª versão), testado | — | **funcionou** ("ficou bom") |
+| Mangueira de ar folgada na espiga; entrava pelo lado direito | espiga Ø5→Ø3,6 fina demais para a mangueira de silicone; espiga apontando para o meio do sump | espiga Ø6→Ø4,6, para a esquerda (tubo espelhado; continua deitado reto na mesa) |
 
 ## Montagem
 1. Filtro no pé do tubo do airlift (encaixe por pressão).
 2. Tubo por cima do vidro e da parede do sump, com a perna curta no compartimento da esquerda.
-3. Mangueira de silicone da bomba de ar na espiga do tubo (a espiga afina de Ø5 para Ø3,6). A pedra porosa não vai.
+3. Mangueira de silicone da bomba de ar na espiga do tubo (a espiga afina de Ø6 para Ø4,6; com Ø5 a mangueira ficou folgada e soltava). A pedra porosa não vai.
 4. Cesto com a mídia no compartimento do meio. Tampa: passe o filamento de 1,75 mm nas dobradiças.
 5. Capa por cima do compartimento da esquerda, com o tubo no rasgo.
 6. Bomba de ar em qualquer lugar fora d'água, sobre espuma ou borracha para não passar zumbido para o móvel.
