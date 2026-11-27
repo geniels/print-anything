@@ -9,6 +9,26 @@ import sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, '..', '..', 'scripts'))
 import orca_projeto  # noqa: E402
+import math, re, zipfile  # noqa: E402
+
+VAZAO_MAX = 12.5   # mm³/s; R7 do REQUISITOS.md
+
+
+def vazao_maxima(arq_3mf):
+    """Maior vazão (mm³/s) nas extrusões > 2 mm do gcode já fatiado dentro do .3mf."""
+    x = y = f = maior = 0.0
+    with zipfile.ZipFile(arq_3mf) as z:
+        for linha in z.read('Metadata/plate_1.gcode').decode().splitlines():
+            if not linha.startswith('G1'):
+                continue
+            m = dict((k, float(v)) for k, v in re.findall(r'([XYEF])(-?[\d.]+)', linha))
+            f = m.get('F', f)
+            nx, ny = m.get('X', x), m.get('Y', y)
+            d = math.hypot(nx - x, ny - y)
+            if m.get('E', 0) > 0 and d > 2:
+                maior = max(maior, m['E'] * math.pi * 0.875 ** 2 / d * f / 60)   # filamento de 1,75 mm
+            x, y = nx, ny
+    return maior
 
 BASE = [
     '--impressora', 'Creality Ender-3 V3 KE 0.4 nozzle',
@@ -26,7 +46,7 @@ FILAMENTO = ['nozzle_temperature=235', 'nozzle_temperature_initial_layer=240',
              'hot_plate_temp=78', 'hot_plate_temp_initial_layer=78',
              'textured_plate_temp=78', 'textured_plate_temp_initial_layer=78',
              'fan_min_speed=50', 'fan_max_speed=50', 'close_fan_the_first_x_layers=3',
-             'filament_max_volumetric_speed=28']
+             'filament_max_volumetric_speed=12']  # 28 (perfil Creality) deixou parede porosa no PETG
 MESAS = [
     # o sump fica sozinho: só ele precisa de suporte
     ('Mesa1_Sump.3mf', True, ['M1_Sump.stl']),
@@ -47,4 +67,7 @@ for nome, suporte, stls in MESAS:
     args += ['--suporte'] * suporte + ['--saida', os.path.join(AQUI, '3mf', nome)]
     args += [os.path.join(AQUI, 'stl', s) for s in stls]
     falhas += orca_projeto.main(args)
+    v = vazao_maxima(os.path.join(AQUI, '3mf', nome))
+    print(f'{nome}: vazão máxima {v:.1f} mm³/s' + ('' if v <= VAZAO_MAX else f'  FALHA: acima de {VAZAO_MAX}'))
+    falhas += v > VAZAO_MAX
 sys.exit(falhas)

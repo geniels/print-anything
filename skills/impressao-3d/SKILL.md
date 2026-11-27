@@ -34,7 +34,7 @@ Cada etapa tem uma conferência; não pule nenhuma, porque cada uma pegou um err
 | Encaixe deslizante entre **duas peças impressas** (tubo em soquete, bocal) | 0,2 mm por lado e parede ≥ 2 mm em volta; 0,1 por lado travou e precisou lixar, e a parede de 1,5 mm quebrou |
 | Sede de válvula ou superfície que precisa vedar | imprima com a face de vedação **para cima** (topo + ironing), nunca como parede: linhas de camada viram canais de vazamento |
 | Trava ou guia pequena que segura peça móvel (disco, mola, esfera) | canto **maciço** (triângulo preso nas paredes) com lábio a 45°, nunca coluna fina com dedo: coluna de 2 × 2 mm com dedo para dentro quebrou ao montar o disco |
-| Bomba d'água impressa movida por motor DC | **evitar acoplamento rígido nas duas pontas** com várias peças impressas entre motor e rotor: rotor colado no motor (60 mm em balanço) raspou; eixo fixo (raio de bicicleta) + lâmina em rasgo com 0,5 mm de folga parou embaixo mas bateu em cima (o torque do motor DC pulsa) e queimou o motor. Para vazão baixa (aquário pequeno), **airlift**: tubo impresso com canal de ar na parede e bomba de ar USB; ar entrando com submersão ≥ 0,6 da altura total; bolha grande, sem pedra porosa. Se precisar de rotor: acoplamento magnético ou elástico sem folga |
+| Bomba d'água impressa movida por motor DC | **evitar acoplamento rígido nas duas pontas** com várias peças impressas entre motor e rotor: rotor colado no motor (60 mm em balanço) raspou; eixo fixo (raio de bicicleta) + lâmina em rasgo com 0,5 mm de folga parou embaixo mas bateu em cima (o torque do motor DC pulsa) e queimou o motor. Para vazão baixa (aquário pequeno), **airlift**: tubo impresso com canal de ar na parede e bomba de ar USB; ar entrando com submersão ≥ 0,6 da altura total; bolha grande, sem pedra porosa; boca de saída ≥ 3 mm abaixo d'água e uma chaminé de respiro para o ar (com a boca 3 mm acima d'água as bolhas estouravam e respingavam para fora). Se precisar de rotor: acoplamento magnético ou elástico sem folga |
 | Piso vazado sobre costelas (cesto, grelha) | barra mais larga que a costela embaixo = balanço dos dois lados; 2 mm em barra de 76 mm curvou, o bico arrastou e fez um ninho de fios (2 vezes no mesmo ponto). Chanfro 45° da costela até a barra |
 | Degrau por dentro de peça oca (bocal sobre gaiola, soquete sobre canal) | a parede de cima precisa apoiar na de baixo: funil a 45° ou preencher até a mesa; confira com `stl_balancos.py` antes de gerar a mesa |
 | Encaixe em medida que **varia ou não foi confirmada** (vidro, motor ainda sem medir) | 0,5 mm por lado |
@@ -56,6 +56,8 @@ Cada etapa tem uma conferência; não pule nenhuma, porque cada uma pegou um err
 | Inserto M3 de cravar a quente | furo Ø4,0–4,2, parede ≥ 2 mm em volta |
 | Canto que segura carga | raio na raiz (R1 já reduz muito o pico), mais largura e espessura |
 | Peça com água / que segura rosca | 4 paredes, 5 camadas de topo e fundo |
+| Canal fechado dentro da parede (ar ou água que precisa vedar) | ≥ 2 mm em volta, **inclusive no lado que vira o topo da peça**: com 1,2 mm o topo da nervura do airlift (última camada do tubo deitado) saiu poroso e vazou ar |
+| PETG em peça que veda (Ender-3 V3 KE) | vazão máxima de 12 mm³/s (`filament_max_volumetric_speed`): o perfil da Creality deixa 28, e o preenchimento sólido a 23 mm³/s saiu poroso |
 | Segurar placa ou peça | moldura que **copia o contorno real**, 0,2 mm de folga, aba de 1 mm; ranhura reta só para peça retangular |
 | Tampa por pressão | lábio 1,2 mm × 1,5 mm, 0,2 mm de folga por lado (encaixou de primeira) + pé de elefante 0,15 |
 | Recorte de conector (USB etc.) | 0,4 mm de folga por lado; desloque conforme a assimetria medida |
@@ -98,6 +100,10 @@ Use o **MCP oficial da Autodesk** (Fusion: Preferências → Geral → API → F
 4. **Corte:** `dentro(corpo, x, y, z)` em pontos de uma linha mostra a seção real (encaixes, lábios).
 5. **Fotos:** `screenshot` do MCP oficial (ou `foto()` dos auxiliares para escolher corpos e câmera) de cada mudança,
    em ~800 × 560 (custa metade dos tokens de 1200 × 850); olhe a imagem antes de dizer que ficou certo.
+
+6. **Requisitos do conjunto:** projeto com várias peças tem um `REQUISITOS.md` (cada requisito com o porquê) e um
+   script que confere os mensuráveis (exemplo: `exemplos/sump-pendurado/conferir.py`). Rode a lista **inteira** a cada
+   mudança, não só o item mexido: mudança que resolve uma coisa e estraga outra aparece aqui, não na impressão.
 
 Armadilhas da API:
 - `setSymmetricExtent(valor, True)`: o valor é o comprimento **total**.

@@ -1,0 +1,37 @@
+# Requisitos do sump pendurado
+
+Toda mudança é conferida contra a lista **inteira**, não só contra o problema que ela resolve.
+Cada requisito diz de onde veio, para ninguém tirar sem saber por que ele existe.
+
+## Conferidos por script (rodar antes de exportar)
+- `conferir.py` no Fusion: R1 a R6.
+- `gerar_mesas.py`: R7, no gcode fatiado.
+
+| # | Requisito | Por quê (o que aconteceu) |
+|---|---|---|
+| R1 | Parede ≥ 2 mm em volta do canal de ar | com 1,2 mm o topo da nervura (última camada do tubo deitado) saiu poroso e vazou ar |
+| R2 | Boca da perna do sump ≥ 3 mm abaixo da água do sump | com a boca 3 mm acima d'água as bolhas estouravam na saída e as gotas saíam pelo rasgo da capa |
+| R3 | Respiro do ar ≥ 5 mm acima do topo do rasgo da capa, janela virada para a frente | o ar precisa sair em algum lugar quando a boca fica submersa; longe do rasgo, as gotas caem dentro do sump |
+| R4 | Submersão do airlift ≥ 0,6 | abaixo disso o airlift rende pouco |
+| R5 | Nenhuma peça montada invade outra (exceto as costelas de pressão da capa, de propósito) | — |
+| R6 | Cada peça cabe na mesa de 220 mm com brim de 5 mm | — |
+| R7 | Vazão do bico ≤ 12 mm³/s no PETG | o perfil da Creality deixava 28; o preenchimento sólido saía a 23 mm³/s e a parede fina ficava porosa |
+
+## Conferidos à mão (quando a peça for mexida)
+| # | Requisito | Por quê |
+|---|---|---|
+| M1 | 0,2 mm de folga por lado entre peças impressas que encaixam (filtro e extensão no tubo, tubo no rasgo da capa) | com 0,1 mm só entrou lixando e a parede quebrou |
+| M2 | A espiga de ar fica acima da água do aquário | sem isso a água volta para a bomba de ar quando ela desliga |
+| M3 | A ponte do tubo fica acima das duas águas (sem sifão) | volta a funcionar sozinho depois de falta de luz |
+| M4 | Furo que começa na mesa tem chanfro de 0,5 mm a 45° | a 1ª camada esmagada fechava o furo |
+| M5 | Nada em balanço: piso, bocal e barras com chanfro de 45° por baixo | fios soltos no bocal do filtro e no piso do cesto |
+| M6 | Garras para vidro de 3 mm, aba de 3 mm com raiz R1 | conta de esforço no README |
+| M7 | Filtro ≥ 10 mm acima do cascalho (aquário de 40 cm: ~16 mm acima de 30 mm de cascalho) | a cadeia garra → tubo → filtro foi medida |
+| M8 | A tampa abre até 100° sem bater (`teste_dobradica`) | — |
+| M9 | Nada gira dentro da água | a bomba centrífuga impressa trepidou em 3 versões e queimou um motor |
+
+## Testes de cada peça antes de montar
+1. **Tubo, vedação do ar.** Ponha o tubo inteiro dentro de um balde com água e ligue a bomba de ar na espiga. As bolhas só podem sair pelas bocas do tubo, nunca pela nervura.
+2. **Tubo no aquário, sem a capa.** Ligue por 10 min. A água tem que cair calma na perna do sump, e o ar sai pela janela da chaminé, virado para a frente. Depois ponha a capa e confira que a parede de fora dela fica seca.
+3. **Falta de luz.** Desligue a bomba de ar por 1 min e ligue de novo. Tem que voltar sozinho.
+4. **Aquário de 40 cm.** Encaixe a extensão até o fim e confira que o filtro não encosta no cascalho.
