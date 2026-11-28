@@ -11,13 +11,13 @@ Regra: **menor número de mesas** (cama 220 × 220), separando só quando a conf
 | Mesa | Arquivo | Peças | Tempo | PETG | Diferença |
 |---|---|---|---|---|---|
 | 1 | `3mf/Mesa1_Sump.3mf` | Sump (185 × 91 × 80 mm) | ~6h05 | ~180 g | suporte em árvore, só na mesa e só onde precisa (garras, bica, dobradiça) |
-| 2 | `3mf/Mesa2_Demais_Pecas.3mf` | Tampa e capa (viradas), cesto, tubo do airlift (deitado), filtro | ~4h13 | ~134 g | — |
+| 2 | `3mf/Mesa2_Demais_Pecas.3mf` | Tampa e capa (viradas), cesto, tubo do airlift (deitado), filtro | ~4h15 | ~135 g | — |
 
 O sump fica sozinho porque só ele precisa de suporte.
 
 **Variante para aquário de 40 cm de altura** (`3mf/Extra_Airlift_Aquario_40cm.3mf`, ~1h46, ~48 g; imprime no lugar do
 tubo e do filtro da Mesa 2). O tubo inteiro teria ~37 cm e não cabe na mesa, então vai em duas partes:
-- **Tubo de cima:** igual ao da Mesa 2 (nervura, saída submersa e chaminé), com a perna 40 mm mais longa. O ar entra 120 mm abaixo da água
+- **Tubo de cima:** igual ao da Mesa 2 (nervura, saída submersa e chaminé), com a perna 30 mm mais longa. O ar entra 120 mm abaixo da água
   (submersão ~0,73).
 - **Extensão:** 13,1 × 13,1, com canal 7 × 7. Entra 17 mm no bocal do tubo de cima (0,2 mm por lado, como o filtro) e
   fica 4 mm abaixo do teto do bocal. Tem o bocal do filtro embaixo.
@@ -40,9 +40,9 @@ a vazão no gcode).
 da esquerda (o antigo da bomba). O ar sobe por uma chaminé em cima da ponte. Dali passa por baixo da
   1ª divisória, atravessa o cesto de mídia, passa por cima da 2ª divisória e volta ao tanque pela bica (com pingadeira).
 - **Conta do airlift:** água do aquário em Z −20, piso do canal por cima da parede em Z +24 → **subida de ~44 mm**.
-  O ar entra em Z −100, **80 mm abaixo da água** → submersão de ~0,65 (airlift rende bem acima de ~0,6).
+  O ar entra em Z −110, **90 mm abaixo da água** → submersão de ~0,67 (airlift rende bem acima de ~0,6).
   Esperado: 1 a 3 litros de água por litro de ar → **~60–100 L/h** com a bomba de ar de 1 W.
-- **Tubo do airlift:** perna do aquário 10 × 10 mm (canal 7 × 7) com 60 mm a mais que o tubo de sucção antigo; câmara
+- **Tubo do airlift:** perna do aquário 10 × 10 mm (canal 7 × 7) com 70 mm a mais que o tubo de sucção antigo; câmara
   de 16,5 × 16,5 no pé, sem a placa antiga de Ø6,5 (era o gargalo, 33 mm²). Na face de fora, uma **nervura com canal
   de ar Ø2,6** (parede de 2 mm em volta) desce da espiga (Z +29, acima da água, aponta para a esquerda, para o lado da capa; impressa em pé) até um furo Ø2 que solta o ar
   dentro do canal de água, 5 mm acima da câmara. Bolha grande sobe água melhor que bolha fina: **não usar a pedra porosa**.
@@ -54,7 +54,7 @@ da esquerda (o antigo da bomba). O ar sobe por uma chaminé em cima da ponte. Da
   qualquer altura.
 - **Falta de luz:** o fluxo para, o sump escoa pela bica até a borda e volta a funcionar sozinho. Não tem sifão para escorvar.
 - **Filtro:** gaiola com fendas que encaixa no pé do tubo (0,2 mm por lado), com a boca toda aberta (10,35 × 10,35).
-  Fica 24 mm acima do fundo do aquário.
+  Fica 14 mm acima do vidro do fundo (era 24; o tubo ficava longe do fundo e ganhou 10 mm).
 - **Garras:** 2 × 30 mm de largura, aba de 3 mm, raiz arredondada R1 e reforço a 45°.
   Conta: ~1,1 kg cheio → ~3,6 N por garra → ~1,2 MPa na raiz da aba.
 - **Tampa** com dobradiça (pino de filamento 1,75 mm) que abre até 100°; furos do pino **ovais** na tampa (ver abaixo).
@@ -86,6 +86,7 @@ Lição: acoplamento rígido nas duas pontas com várias peças impressas no mei
 | Airlift (4ª versão), testado | — | **funcionou** ("ficou bom") |
 | Furos no topo da nervura do ar, o ar vazava (2 tubos) | 1,2 mm de parede sobre o canal de ar, justo no topo do tubo deitado (última camada); preenchimento sólido a 23 mm³/s | parede de 2 mm em volta do canal; vazão máxima de 12 mm³/s |
 | Gotas saltavam pelo rasgo da capa e molhavam a parede de fora | as bolhas estouravam na boca do tubo, 3 mm acima d'água e encostada no rasgo | boca 7 mm abaixo d'água + chaminé de respiro com janela para a frente |
+| Tubo ficava longe do fundo do aquário de 17,5 | filtro a 24 mm do vidro | perna +10 mm (acima da injeção, que também desceu): filtro a 14 mm |
 | Mangueira de ar folgada na espiga; entrava pelo lado direito | espiga Ø5→Ø3,6 fina demais para a mangueira de silicone; espiga apontando para o meio do sump | espiga Ø6→Ø4,6, para a esquerda (tubo espelhado; continua deitado reto na mesa) |
 
 ## Montagem

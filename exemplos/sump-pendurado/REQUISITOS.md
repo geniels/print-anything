@@ -26,7 +26,7 @@ Cada requisito diz de onde veio, para ninguém tirar sem saber por que ele exist
 | M4 | Furo que começa na mesa tem chanfro de 0,5 mm a 45° | a 1ª camada esmagada fechava o furo |
 | M5 | Nada em balanço: piso, bocal e barras com chanfro de 45° por baixo | fios soltos no bocal do filtro e no piso do cesto |
 | M6 | Garras para vidro de 3 mm, aba de 3 mm com raiz R1 | conta de esforço no README |
-| M7 | Filtro ≥ 10 mm acima do cascalho (aquário de 40 cm: ~16 mm acima de 30 mm de cascalho) | a cadeia garra → tubo → filtro foi medida |
+| M7 | Filtro perto do fundo sem encostar no cascalho: 14 mm acima do vidro no aquário de 17,5; ~16 mm acima de 30 mm de cascalho no de 40 | a 24 mm do vidro o usuário achou longe do fundo |
 | M8 | A tampa abre até 100° sem bater (`teste_dobradica`) | — |
 | M9 | Nada gira dentro da água | a bomba centrífuga impressa trepidou em 3 versões e queimou um motor |
 
