@@ -72,6 +72,36 @@ def corrigir_diferencas(caminho_3mf, perfis):
     return listas
 
 
+def inserir_pausas(caminho_3mf, alturas):
+    """Pausa antes da camada que termina em cada Z: no gcode já fatiado e no projeto (o Orca mantém ao fatiar de novo)."""
+    import hashlib
+    with zipfile.ZipFile(caminho_3mf) as z:
+        cfg = json.loads(z.read('Metadata/project_settings.config'))
+        gcode = z.read('Metadata/plate_1.gcode').decode() if 'Metadata/plate_1.gcode' in z.namelist() else None
+    cmd = cfg.get('machine_pause_gcode') or 'M601'
+    camadas = ''.join(f'<layer top_z="{zz:g}" type="1" extruder="1" color="" extra="" gcode="{cmd}"/>\n'
+                      for zz in alturas)
+    xml = ('<?xml version="1.0" encoding="utf-8"?>\n<custom_gcodes_per_layer>\n<plate>\n<plate_info id="1"/>\n'
+           + camadas + '<mode value="SingleExtruder"/>\n</plate>\n</custom_gcodes_per_layer>\n')
+    novos = {'Metadata/custom_gcode_per_layer.xml': xml.encode()}
+    if gcode is not None:
+        for zz in alturas:
+            marca = f';LAYER_CHANGE\n;Z:{zz:g}\n'
+            if marca not in gcode:
+                raise SystemExit(f'ERRO: não achei a camada Z={zz:g} no gcode')
+            gcode = gcode.replace(marca, f';PAUSE_PRINT\nM117 Pausa em Z={zz:g}\n{cmd}\n' + marca, 1)
+        novos['Metadata/plate_1.gcode'] = gcode.encode()
+        novos['Metadata/plate_1.gcode.md5'] = hashlib.md5(novos['Metadata/plate_1.gcode']).hexdigest().upper().encode()
+    tmp = caminho_3mf + '.tmp'
+    with zipfile.ZipFile(caminho_3mf) as z, zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as out:
+        for info in z.infolist():
+            if info.filename not in novos:
+                out.writestr(info, z.read(info.filename))
+        for nome, dados in novos.items():
+            out.writestr(nome, dados)
+    shutil.move(tmp, caminho_3mf)
+
+
 def resumo(caminho_3mf):
     with zipfile.ZipFile(caminho_3mf) as z:
         cfg = json.loads(z.read('Metadata/project_settings.config'))
@@ -109,6 +139,8 @@ def main(argv=None):
     ap.add_argument('--suporte', action='store_true', help='suporte em árvore, só na mesa')
     ap.add_argument('--mesa', default='High Temp Plate', help='tipo de mesa (define a temperatura usada)')
     ap.add_argument('--sem-fatiar', action='store_true')
+    ap.add_argument('--pausa', action='append', type=float, default=[], metavar='Z',
+                    help='pausa antes de imprimir a camada que termina em Z mm (ex.: pôr ímã num bolso fechado)')
     ap.add_argument('--abrir', action='store_true',
                     help='abre o projeto na interface do Orca para a auditoria; imprimir é sempre o usuário quem decide')
     ap.add_argument('--orca-usuario', default=None, help='pasta de perfis de usuário (padrão: detecta)')
@@ -155,6 +187,8 @@ def main(argv=None):
         print(f'ERRO: Orca saiu com código {codigo}: {ERROS_CLI.get(codigo, "veja a saída abaixo")}')
         print((r.stdout + r.stderr)[-2000:])
         return 1
+    if a.pausa:
+        inserir_pausas(saida, a.pausa)
     listas = corrigir_diferencas(saida, perfis)
     print(os.path.basename(saida))
     for t, x in zip(('processo', 'filamento', 'impressora'), (listas[0], listas[1], listas[-1])):

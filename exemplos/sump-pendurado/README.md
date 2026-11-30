@@ -1,9 +1,12 @@
-# Exemplo: sump pendurado com airlift
+# Exemplo: sump pendurado (bomba magnética ou airlift)
 
 Filtro (sump) que fica pendurado do lado de fora de um aquário de 25 × 12,5 × 17,5 cm (vidro de 3 mm), em PETG.
-A água sobe por **airlift**: uma mini bomba de ar USB (5 V, 1 W) sopra ar no pé de um tubo impresso, e a coluna
-de água com bolhas sobe e cai no sump. Nada gira dentro da água. As três versões com bomba centrífuga impressa
-estão no histórico (ver "Por que trocou a bomba pelo airlift").
+Duas formas de levar a água do aquário para o sump, com o mesmo sump, tampa, capa e cesto:
+- **Bomba com acoplamento magnético** (Mesa 3, a atual): motor seco embaixo do sump, rotor dentro d'água puxado por
+  ímãs de HD através do fundo, que continua sem furo. Ver "Bomba com acoplamento magnético".
+- **Airlift** (Mesa 2, testado e funcionou; pausado): bomba de ar USB sopra ar no pé de um tubo impresso.
+
+As três versões com bomba centrífuga de eixo direto estão no histórico (ver "Por que trocou a bomba pelo airlift").
 
 ## Peças e mesas
 Regra: **menor número de mesas** (cama 220 × 220), separando só quando a configuração precisa ser diferente:
@@ -12,8 +15,10 @@ Regra: **menor número de mesas** (cama 220 × 220), separando só quando a conf
 |---|---|---|---|---|---|
 | 1 | `3mf/Mesa1_Sump.3mf` | Sump (185 × 91 × 80 mm) | ~6h05 | ~180 g | suporte em árvore, só na mesa e só onde precisa (garras, bica, dobradiça) |
 | 2 | `3mf/Mesa2_Demais_Pecas.3mf` | Tampa e capa (viradas), cesto, tubo do airlift (deitado), filtro | ~4h15 | ~135 g | — |
+| 3 | `3mf/Mesa3_Bomba_Magnetica.3mf` | Tubo de sucção (deitado), base, rotor, tampa da voluta, disco e suporte do motor, 3 calços | ~2h26 | ~62 g | **pausa em Z 5 mm** para pôr os ímãs no rotor |
 
-O sump fica sozinho porque só ele precisa de suporte.
+O sump fica sozinho porque só ele precisa de suporte. Com a bomba magnética, o tubo do airlift da Mesa 2 não é usado
+(o filtro é o mesmo).
 
 **Variante para aquário de 40 cm de altura** (`3mf/Extra_Airlift_Aquario_40cm.3mf`, ~1h46, ~48 g; imprime no lugar do
 tubo e do filtro da Mesa 2). O tubo inteiro teria ~37 cm e não cabe na mesa, então vai em duas partes:
@@ -34,7 +39,44 @@ a vazão no gcode).
 
 **Antes de mudar qualquer peça,** veja o [REQUISITOS.md](REQUISITOS.md) e rode o `conferir.py` no Fusion depois da mudança.
 
-## Como funciona
+## Bomba com acoplamento magnético
+O fundo do sump (2,5 mm) fica **sem furo**: o motor fica seco embaixo dele e gira um disco com 2 ímãs; dentro d'água,
+o rotor tem outros 2 ímãs **fechados no plástico** e acompanha o disco através do fundo. Não há eixo atravessando a
+água nem vedação, e motor e rotor não precisam ficar alinhados (o que derrubou as 3 versões de eixo direto).
+
+- **Caminho da água:** filtro no pé do tubo (dentro do aquário) → tubo de sucção por cima do vidro e da parede do
+  sump → encaixe na tampa da voluta (sob a água) → duto até o olho do rotor → rotor → janela da carcaça → compartimento
+  da esquerda → por baixo da 1ª divisória → cesto → por cima da 2ª → bica.
+- **Rotor:** Ø34, 6 pás retas de 10 mm (gira para os dois lados; se a vazão sair fraca, inverta os fios do motor).
+  Gira num **ferrolho de conector SC** (zircônia Ø2,5, preso pela peça de metal Ø3 × 5 num furo Ø3,2 da base) e
+  apoia **só na ponta dele**, por um toquinho de raio de bicicleta de inox (Ø2 × 3 mm, ponta lixada reta) colado no
+  fundo do furo do rotor. Os ímãs puxam o rotor para baixo; cerâmica contra inox, molhado, não gasta como plástico.
+  Folga de 0,4 mm para a base e a tampa: o rotor não encosta em mais nada.
+- **Ímãs:** 4 pedaços de ímã de HD de ~10 × 10 × 4 mm (bolsos de 10,4 × 10,4). Vão entre os ímãs: 5,4 mm sem calço.
+- **Suporte do motor:** encosta por baixo no fundo do sump e é segurado lá pela própria atração dos ímãs. Os
+  **calços** (1, 1 e 2 mm) entre o motor e o apoio abaixam o motor e aumentam o vão até 4 mm a mais: use o maior vão
+  em que o rotor ainda parte sem escapar. Menos força = menos carga no apoio e na bucha do motor.
+- **Falta de luz:** o sump escoa pelo tubo até o nível do aquário (~290 mL, o aquário sobe ~9 mm). O encaixe do tubo
+  na tampa fica abaixo desse nível (Z −24,9) e o tubo continua cheio; ao voltar, a bomba suga de novo sozinha.
+- **Sucção:** acima da água ela trabalha em vácuo, então o tubo tem parede de 2 mm em volta do canal (6 × 6) para não
+  entrar ar.
+
+**Montagem da bomba:**
+1. **Polaridade (antes de imprimir):** junte os ímãs em 2 pilhas de 2 (eles se atraem). Em cada pilha, marque com
+   caneta a face de cima de cada ímã ("C"). O de baixo vai no disco do motor e o de cima no rotor. Encoste as faces
+   C dos dois ímãs de baixo: têm que se **atrair** (polos opostos). Se repelirem, vire uma pilha inteira e remarque.
+2. **Na pausa (Z 5 mm):** ponha os 2 ímãs de cima nos bolsos do rotor com a face C **para cima**, uma gota de
+   superbonder, e continue a impressão na tela da impressora.
+3. **Disco do motor:** ímãs de baixo nos bolsos com a face C para fora (do lado que fica virado para o fundo do sump),
+   colados; o disco vai no latão do motor com epóxi.
+4. **Base:** cole a peça de metal do ferrolho no furo do centro (cerâmica para cima). Cole o toquinho de inox no
+   fundo do furo do rotor.
+5. Base no fundo do compartimento da esquerda, rotor no ferrolho, tampa por cima (o duto aponta para a parede da
+   divisória). Encha o tubo de sucção de água, tampe a ponta com o dedo e encaixe no soquete da tampa debaixo d'água.
+6. Motor no suporte (sem calço) e o suporte encostado embaixo do sump, sob o rotor: os ímãs centralizam sozinhos.
+   Ligue (~3,3 V); depois teste com calços para achar o maior vão que ainda parte.
+
+## Como funciona o airlift
 - **Água:** o ar entra no pé do tubo, dentro do aquário. A coluna com bolhas fica mais leve, sobe, passa por cima do
   vidro e da parede do sump e desce pela perna do sump, que solta a água 7 mm abaixo da superfície do compartimento
 da esquerda (o antigo da bomba). O ar sobe por uma chaminé em cima da ponte. Dali passa por baixo da
@@ -110,4 +152,5 @@ Ficam fixas só as divisórias e a bica, que são abertas e dá para escovar.
 - `stl/` — peças já na posição de impressão (prefixo = número da mesa).
 - `3mf/` — projetos do Orca, já fatiados.
 - `REQUISITOS.md` — o que o projeto inteiro precisa cumprir; `conferir.py` confere no Fusion.
+- `stl/M3_*` — bomba magnética. O rotor tem pausa em Z 5 mm (já gravada na `Mesa3`).
 - `fusion/Sump_Pendurado_Bomba.step` — geometria de todas as peças, inclusive as da bomba antiga (sem histórico).

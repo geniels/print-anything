@@ -4,7 +4,7 @@ Toda mudança é conferida contra a lista **inteira**, não só contra o problem
 Cada requisito diz de onde veio, para ninguém tirar sem saber por que ele existe.
 
 ## Conferidos por script (rodar antes de exportar)
-- `conferir.py` no Fusion: R1 a R6.
+- `conferir.py` no Fusion: R1 a R6 e B1 a B4.
 - `gerar_mesas.py`: R7, no gcode fatiado.
 
 | # | Requisito | Por quê (o que aconteceu) |
@@ -15,6 +15,10 @@ Cada requisito diz de onde veio, para ninguém tirar sem saber por que ele exist
 | R4 | Submersão do airlift ≥ 0,6 | abaixo disso o airlift rende pouco |
 | R5 | Nenhuma peça montada invade outra (exceto as costelas de pressão da capa, de propósito) | — |
 | R6 | Cada peça cabe na mesa de 220 mm com brim de 5 mm | — |
+| B1 | Sucção: parede ≥ 2 mm em volta do canal acima da água | acima da água ela trabalha em vácuo: parede porosa puxa ar e a bomba perde a escorva |
+| B2 | Sucção: encaixe tubo/tampa abaixo da água com a bomba parada (Z ≤ −23) | lá a pressão dentro é positiva e não entra ar; antes, uma junta acima d'água puxava ar e a bomba não voltava depois de falta de luz |
+| B3 | Rotor com ≥ 0,35 mm de folga para a base e a tampa: só apoia no ferrolho | qualquer plástico encostando gasta com a força dos ímãs |
+| B4 | Vão entre os ímãs sem calço ≤ 6 mm | mais que isso os pedaços de HD podem não arrastar o rotor na partida |
 | R7 | Vazão do bico ≤ 12 mm³/s no PETG | o perfil da Creality deixava 28; o preenchimento sólido saía a 23 mm³/s e a parede fina ficava porosa |
 
 ## Conferidos à mão (quando a peça for mexida)
@@ -28,10 +32,15 @@ Cada requisito diz de onde veio, para ninguém tirar sem saber por que ele exist
 | M6 | Garras para vidro de 3 mm, aba de 3 mm com raiz R1 | conta de esforço no README |
 | M7 | Filtro perto do fundo sem encostar no cascalho: 14 mm acima do vidro no aquário de 17,5; ~16 mm acima de 30 mm de cascalho no de 40 | a 24 mm do vidro o usuário achou longe do fundo |
 | M8 | A tampa abre até 100° sem bater (`teste_dobradica`) | — |
-| M9 | Nada gira dentro da água | a bomba centrífuga impressa trepidou em 3 versões e queimou um motor |
+| M9 | Nada dentro da água preso ao motor por eixo: só por ímã através de parede inteira | a bomba de eixo direto trepidou em 3 versões e queimou um motor |
+| M10 | Apoio do rotor duro contra duro (cerâmica do ferrolho × inox), nunca ponta em plástico | a atração dos ímãs (~0,5–1,5 kg) afundaria a ponta no PETG |
+| M11 | Ímãs que vão na água fechados no plástico (pausa na impressão) | ímã de HD quebrado tem o neodímio exposto e enferruja |
+| M12 | Os 2 ímãs do disco com polos opostos para cima, e cada ímã do rotor atraindo o seu | ver Montagem no README |
 
 ## Testes de cada peça antes de montar
 1. **Tubo, vedação do ar.** Ponha o tubo inteiro dentro de um balde com água e ligue a bomba de ar na espiga. As bolhas só podem sair pelas bocas do tubo, nunca pela nervura.
 2. **Tubo no aquário, sem a capa.** Ligue por 10 min. A água tem que cair calma na perna do sump, e o ar sai pela janela da chaminé, virado para a frente. Depois ponha a capa e confira que a parede de fora dela fica seca.
 3. **Falta de luz.** Desligue a bomba de ar por 1 min e ligue de novo. Tem que voltar sozinho.
 4. **Aquário de 40 cm.** Encaixe a extensão até o fim e confira que o filtro não encosta no cascalho.
+5. **Bomba magnética, antes de imprimir:** um ímã dentro do sump vazio e outro por baixo com ~3 mm de papelão: o de dentro acompanha. (Feito: os 4 passaram.)
+6. **Bomba magnética, na água:** sem calço, ligue e veja o rotor partir; vá pondo calços até ele escapar na partida e volte 1 mm. Desligue 1 min e ligue: tem que voltar a bombear sozinha.

@@ -19,7 +19,9 @@ CONJUNTOS = {   # o que fica montado junto (os dois tubos ocupam o mesmo lugar, 
 }
 FIXOS = ['Sump', 'Capa da bomba', 'Tampa do sump', 'Cesto de midia']
 PERMITIDAS = {('Capa da bomba', 'Sump')}   # costelas de pressão da capa: 0,3 mm de aperto de propósito
-IMPRESSAS = FIXOS + CONJUNTOS['aquário 17,5'] + CONJUNTOS['aquário 40']
+BOMBA = ['Tubo de succao M', 'Filtro do airlift', 'Bomba M - base', 'Bomba M - rotor', 'Bomba M - tampa',
+         'Bomba M - disco do motor', 'Bomba M - suporte do motor']
+IMPRESSAS = FIXOS + CONJUNTOS['aquário 17,5'] + CONJUNTOS['aquário 40'] + BOMBA
 
 
 def solido(b, x, y, z): return dentro(b, x, y, z)
@@ -78,6 +80,22 @@ for nome_conj, pecas in CONJUNTOS.items():
     req('R4', f'{nome_conj}: submersão do airlift >= 0,6', sub >= 0.6, f'{sub:.2f} (injeção em Z {zi:+})')
     sob = sobreposicoes(pecas + FIXOS)
     req('R5', f'{nome_conj}: nenhuma peça montada invade outra', not sob, '; '.join(sob) or 'nenhuma')
+
+# bomba com acoplamento magnético (motor seco embaixo do fundo do sump)
+t = body('Tubo de succao M')
+paredes = [espessura(t, 51, -8.5, z, dx, dy) for z in (-10, 0, 15) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+paredes += [espessura(t, 51, 8, z, dx, dy) for z in (10, 20) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+req('B1', 'sucção: parede >= 2 mm acima da água do aquário (não pode entrar ar)', min(paredes) >= 1.95, f'mín {min(paredes)} mm')
+zj = min(z / 10 for z in range(-300, 0) if solido(t, 46.5, 32.5, z / 10))
+req('B2', 'sucção: encaixe tubo/tampa abaixo da água com a bomba parada (Z -20)', zj <= AGUA_AQUARIO - 3, f'Z {zj:+}')
+mm = app.measureManager
+folgas = [round(mm.measureMinimumDistance(body('Bomba M - rotor'), body(n)).value * 10, 2) for n in ('Bomba M - base', 'Bomba M - tampa')]
+req('B3', 'rotor: folga >= 0,35 mm para a base e a tampa (só encosta no ferrolho)', min(folgas) >= 0.35, f'{folgas} mm')
+imas = sorted(caixa_mm(b)[2] for b in R.bRepBodies if b.name.startswith('Ima de HD'))
+vao = round(imas[2] - (imas[0] + 4), 2)
+req('B4', 'vão entre os ímãs sem calço <= 6 mm', vao <= 6, f'{vao} mm')
+sob = sobreposicoes(BOMBA + FIXOS + ['Motor FF-180 embaixo (ref)', 'Ferrolho SC (ref)', 'Toquinho inox Ø2 x 3 (ref)'])
+req('R5', 'bomba magnética: nenhuma peça montada invade outra', not sob, '; '.join(sob) or 'nenhuma')
 
 for n in IMPRESSAS:
     c = caixa_mm(body(n))

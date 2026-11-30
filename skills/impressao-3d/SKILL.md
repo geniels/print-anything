@@ -34,7 +34,9 @@ Cada etapa tem uma conferência; não pule nenhuma, porque cada uma pegou um err
 | Encaixe deslizante entre **duas peças impressas** (tubo em soquete, bocal) | 0,2 mm por lado e parede ≥ 2 mm em volta; 0,1 por lado travou e precisou lixar, e a parede de 1,5 mm quebrou |
 | Sede de válvula ou superfície que precisa vedar | imprima com a face de vedação **para cima** (topo + ironing), nunca como parede: linhas de camada viram canais de vazamento |
 | Trava ou guia pequena que segura peça móvel (disco, mola, esfera) | canto **maciço** (triângulo preso nas paredes) com lábio a 45°, nunca coluna fina com dedo: coluna de 2 × 2 mm com dedo para dentro quebrou ao montar o disco |
-| Bomba d'água impressa movida por motor DC | **evitar acoplamento rígido nas duas pontas** com várias peças impressas entre motor e rotor: rotor colado no motor (60 mm em balanço) raspou; eixo fixo (raio de bicicleta) + lâmina em rasgo com 0,5 mm de folga parou embaixo mas bateu em cima (o torque do motor DC pulsa) e queimou o motor. Para vazão baixa (aquário pequeno), **airlift**: tubo impresso com canal de ar na parede e bomba de ar USB; ar entrando com submersão ≥ 0,6 da altura total; bolha grande, sem pedra porosa; boca de saída ≥ 3 mm abaixo d'água e uma chaminé de respiro para o ar (com a boca 3 mm acima d'água as bolhas estouravam e respingavam para fora). Se precisar de rotor: acoplamento magnético ou elástico sem folga |
+| Bomba d'água impressa movida por motor DC | **evitar acoplamento rígido nas duas pontas** com várias peças impressas entre motor e rotor: rotor colado no motor (60 mm em balanço) raspou; eixo fixo (raio de bicicleta) + lâmina em rasgo com 0,5 mm de folga parou embaixo mas bateu em cima (o torque do motor DC pulsa) e queimou o motor. Para vazão baixa (aquário pequeno), **airlift**: tubo impresso com canal de ar na parede e bomba de ar USB; ar entrando com submersão ≥ 0,6 da altura total; bolha grande, sem pedra porosa; boca de saída ≥ 3 mm abaixo d'água e uma chaminé de respiro para o ar (com a boca 3 mm acima d'água as bolhas estouravam e respingavam para fora). Se precisar de rotor: **acoplamento magnético através de parede inteira** (motor seco do outro lado, sem furo nem vedação; desalinhamento de 1 mm não importa) |
+| Rotor puxado por ímã | a atração (pedaços de ímã de HD 10 × 10 × 4 a ~5 mm: ~0,5–1,5 kg) vira carga no apoio: **duro contra duro** (ferrolho de conector SC de zircônia Ø2,5 + toquinho de inox), nunca ponta em plástico; ≥ 0,35 mm de folga para o resto; vão ajustável por calços (o menor puxão que ainda parte) |
+| Ímã dentro de peça que vai na água | bolso fechado: 0,2 mm mais alto que o ímã e **pausa** antes da camada que fecha (`orca_projeto.py --pausa Z`); ímã quebrado tem neodímio exposto e enferruja |
 | Piso vazado sobre costelas (cesto, grelha) | barra mais larga que a costela embaixo = balanço dos dois lados; 2 mm em barra de 76 mm curvou, o bico arrastou e fez um ninho de fios (2 vezes no mesmo ponto). Chanfro 45° da costela até a barra |
 | Degrau por dentro de peça oca (bocal sobre gaiola, soquete sobre canal) | a parede de cima precisa apoiar na de baixo: funil a 45° ou preencher até a mesa; confira com `stl_balancos.py` antes de gerar a mesa |
 | Encaixe em medida que **varia ou não foi confirmada** (vidro, motor ainda sem medir) | 0,5 mm por lado |
@@ -131,8 +133,10 @@ para o usuário, não motivo padrão para separar. Se juntar obrigar uma peça a
 ```
 python scripts/orca_projeto.py --impressora "<perfil>" --filamento "<perfil>" --processo "<perfil>" \
   --ajuste wall_loops=4 --ajuste-filamento hot_plate_temp=78 --mesa "High Temp Plate" \
-  [--suporte] --nome-processo "Projeto X" --saida Mesa1.3mf M1_peca.stl
+  [--suporte] [--pausa 5] --nome-processo "Projeto X" --saida Mesa1.3mf M1_peca.stl
 ```
+`--pausa Z` para antes da camada que termina em Z (pôr ímã, porca): grava o comando de pausa da impressora no G-code
+e no projeto (`custom_gcode_per_layer.xml`), então continua lá se o usuário fatiar de novo.
 O script resolve as armadilhas abaixo; se for gerar à mão, resolva todas:
 - Perfil de usuário só tem diferenças: a CLI exige perfil completo (erro -5).
 - Achatar a herança **dentro da marca**: `fdm_filament_pet` existe em ~30 pastas com valores diferentes.

@@ -54,7 +54,12 @@ MESAS = [
                                        'M2_Tubo_Airlift_deitado.stl', 'M2_Filtro_Airlift.stl']),
     # variante para aquário de 40 cm de altura: no lugar do tubo e do filtro da Mesa2
     ('Extra_Airlift_Aquario_40cm.3mf', False, ['A40_Tubo_Cima_deitado.stl', 'A40_Extensao_deitada.stl', 'A40_Filtro.stl']),
+    # bomba com acoplamento magnético (no lugar do tubo do airlift; o filtro é o mesmo da Mesa2)
+    ('Mesa3_Bomba_Magnetica.3mf', False, ['M3_Tubo_Succao_deitado.stl', 'M3_Base.stl', 'M3_Rotor_pausa_Z5.stl', 'M3_Tampa.stl',
+                                          'M3_Disco_Motor_virado.stl', 'M3_Suporte_Motor.stl', 'M3_Calco_1mm.stl',
+                                          'M3_Calco_1mm.stl', 'M3_Calco_2mm.stl']),
 ]
+PAUSAS = {'Mesa3_Bomba_Magnetica.3mf': ['5']}   # pôr os ímãs no rotor antes da camada que fecha os bolsos
 MAIS_LEVE = {}
 FILAMENTO += ['filament_retraction_length=0.8', 'filament_retraction_speed=40', 'filament_wipe=1']  # menos teia no PETG
 
@@ -65,6 +70,7 @@ for nome, suporte, stls in MESAS:
     args = BASE + sum((['--ajuste', x] for x in proc), []) + sum((['--ajuste-filamento', x] for x in FILAMENTO), [])
     args += ['--nome-processo', 'Sump Pendurado PETG' + (' + suporte' if suporte else '') + (' + ironing' if nome in MAIS_LEVE else '')]
     args += ['--suporte'] * suporte + ['--saida', os.path.join(AQUI, '3mf', nome)]
+    args += sum((['--pausa', z] for z in PAUSAS.get(nome, [])), [])
     args += [os.path.join(AQUI, 'stl', s) for s in stls]
     falhas += orca_projeto.main(args)
     v = vazao_maxima(os.path.join(AQUI, '3mf', nome))
