@@ -48,8 +48,8 @@ o rotor tem outros 2 ímãs **fechados no plástico** e acompanha o disco atrav�
   sump → encaixe na tampa da voluta (sob a água) → duto até o olho do rotor → rotor → janela da carcaça → compartimento
   da esquerda → por baixo da 1ª divisória → cesto → por cima da 2ª → bica.
 - **Rotor:** Ø34, 6 pás retas de 10 mm (gira para os dois lados; se a vazão sair fraca, inverta os fios do motor).
-  Gira num **ferrolho de conector SC** (zircônia Ø2,5, preso pela peça de metal Ø3 × 5 num furo Ø3,6 da base, com epóxi) e
-  apoia **só na ponta dele**, por um toquinho de raio de bicicleta de inox (Ø2 × 3 mm, ponta lixada reta) colado no
+  Gira num **ferrolho de conector SC** (zircônia Ø2,5, preso pela peça de metal Ø3 × 4,5 (8 mm de cerâmica para fora) num furo Ø3,6 da base, com epóxi) e
+  apoia **só na ponta dele**, por um toquinho de raio de bicicleta de inox (Ø2 × **4 mm**, 1 mm para fora do fundo do furo; com 3 mm o rotor encosta no metal do ferrolho e raspa) colado no
   fundo do furo do rotor. Os ímãs puxam o rotor para baixo; cerâmica contra inox, molhado, não gasta como plástico.
   Folga de 0,4 mm para a base e a tampa: o rotor não encosta em mais nada.
 - **Ímãs:** 4 pedaços de ímã de HD de ~10 × 10 × 4 mm (bolsos de 10,4 × 10,4). Vão entre os ímãs: 5,4 mm sem calço.

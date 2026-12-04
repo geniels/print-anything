@@ -98,7 +98,7 @@ b = body('Bomba M - base')
 piso = all(solido(b, 25 + r * math.cos(g * math.pi / 12), 32.5 + r * math.sin(g * math.pi / 12), -52.4) for r in (6, 10, 14, 18) for g in range(24))
 furo = round(2 * min(r / 100 for r in range(0, 400) if solido(b, 25 + r / 100, 32.5, -50)), 2)
 req('B5', 'base: piso inteiro em volta do pino e furo >= 3,5 mm (entra sem força)', piso and furo >= 3.5, f'piso {"inteiro" if piso else "vazado"}, furo {furo} mm')
-sob = sobreposicoes(BOMBA + FIXOS + ['Motor FF-180 embaixo (ref)', 'Ferrolho SC (ref)', 'Toquinho inox Ø2 x 3 (ref)'])
+sob = sobreposicoes(BOMBA + FIXOS + ['Motor FF-180 embaixo (ref)', 'Ferrolho SC (ref)', 'Toquinho inox Ø2 x 4 (ref)'])
 req('R5', 'bomba magnética: nenhuma peça montada invade outra', not sob, '; '.join(sob) or 'nenhuma')
 
 for n in IMPRESSAS:
