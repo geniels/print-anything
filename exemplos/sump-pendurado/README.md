@@ -15,7 +15,7 @@ Regra: **menor número de mesas** (cama 220 × 220), separando só quando a conf
 |---|---|---|---|---|---|
 | 1 | `3mf/Mesa1_Sump.3mf` | Sump (185 × 91 × 80 mm) | ~6h05 | ~180 g | suporte em árvore, só na mesa e só onde precisa (garras, bica, dobradiça) |
 | 2 | `3mf/Mesa2_Demais_Pecas.3mf` | Tampa e capa (viradas), cesto, tubo do airlift (deitado), filtro | ~4h15 | ~135 g | — |
-| 3 | `3mf/Mesa3_Bomba_Magnetica.3mf` | Tubo de sucção (deitado), base, rotor, tampa da voluta, disco e suporte do motor, 3 calços, gabarito do pino | ~2h41 | ~69 g | **pausa em Z 5 mm** para pôr os ímãs no rotor |
+| 3 | `3mf/Mesa3_Bomba_Magnetica.3mf` | Tubo de sucção (deitado), base, rotor, tampa da voluta, disco e suporte do motor, 3 calços, gabarito do pino, 5 buchas | ~2h37 | ~67 g | **pausa em Z 5 mm** para pôr os ímãs no rotor |
 
 O sump fica sozinho porque só ele precisa de suporte. Com a bomba magnética, o tubo do airlift da Mesa 2 não é usado
 (o filtro é o mesmo).
@@ -48,11 +48,12 @@ o rotor tem outros 2 ímãs **fechados no plástico** e acompanha o disco atrav�
   sump → encaixe na tampa da voluta (sob a água) → duto até o olho do rotor → rotor → janela da carcaça → compartimento
   da esquerda → por baixo da 1ª divisória → cesto → por cima da 2ª → bica.
 - **Rotor:** Ø34, 6 pás retas de 10 mm (gira para os dois lados; se a vazão sair fraca, inverta os fios do motor).
-  Gira num **ferrolho de conector SC** (zircônia Ø2,5, preso pela peça de metal Ø3 × 4,5 (8 mm de cerâmica para fora) num furo Ø3,6 da base, com epóxi) e
-  apoia **só na ponta dele**, por um toquinho de raio de bicicleta de inox (Ø2 × **4 mm**, 1 mm para fora do fundo do furo; com 3 mm o rotor encosta no metal do ferrolho e raspa) colado no
-  fundo do furo do rotor. Os ímãs puxam o rotor para baixo; cerâmica contra inox, molhado, não gasta como plástico.
-  Folga de 0,4 mm para a base e a tampa: o rotor não encosta em mais nada.
-- **Ímãs:** 4 pedaços de ímã de HD de ~10 × 10 × 4 mm (bolsos de 10,4 × 10,4). Vão entre os ímãs: 5,4 mm sem calço.
+  Gira num **ferrolho de conector SC** (cerâmica Ø2,5 × 8, metal Ø3 × 4,5), colado com epóxi num furo Ø3,8 da base.
+  O furo do rotor fica numa **bucha** trocável (5 impressas, furo 2,7 a 3,1: use a que gira solta com menos balanço).
+  Apoia **só na ponta da cerâmica**, por um toquinho de raio de bicicleta de inox (Ø2 × 3 mm, ponta lixada reta) colado
+  no fundo da bucha. Os ímãs puxam o rotor para baixo; cerâmica contra inox, molhado, não gasta como plástico.
+  Folga: 1 mm embaixo, 1,4 mm em cima das pás e 0,8 mm em volta do pino.
+- **Ímãs:** 4 pedaços de ímã de HD de ~10 × 10 × 4 mm (bolsos de 10,4 × 10,4). Vão entre os ímãs: 5,8 mm sem calço.
 - **Suporte do motor:** encosta por baixo no fundo do sump e é segurado lá pela própria atração dos ímãs. Os
   **calços** (1, 1 e 2 mm) entre o motor e o apoio abaixam o motor e aumentam o vão até 4 mm a mais: use o maior vão
   em que o rotor ainda parte sem escapar. Menos força = menos carga no apoio e na bucha do motor.
@@ -69,12 +70,13 @@ o rotor tem outros 2 ímãs **fechados no plástico** e acompanha o disco atrav�
    superbonder, e continue a impressão na tela da impressora.
 3. **Disco do motor:** ímãs de baixo nos bolsos com a face C para fora (do lado que fica virado para o fundo do sump),
    colados; o disco vai no latão do motor com epóxi.
-4. **Base:** apoie numa mesa plana, ponha epóxi no furo do centro e o ferrolho (cerâmica para cima; entra **sem força**).
-   Encaixe o **gabarito** na borda da carcaça, com a cerâmica no furo dele, e deixe curar. Cole o toquinho de inox no
-   fundo do furo do rotor.
-5. Base no fundo do compartimento da esquerda, rotor no ferrolho, tampa por cima (o duto aponta para a parede da
+4. **Rotor:** escolha a bucha no ferrolho, cole o toquinho no fundo dela e cole a bucha no rotor **por baixo** (o cone
+   encosta no cone do rotor; os ímãs só apertam mais).
+5. **Pino:** base em mesa plana que não seja de ferro, um pouco de epóxi no furo e o ferrolho até o fundo, sem força.
+   Ponha o **gabarito** (anel) na base e o rotor dentro dele: ele segura o pino reto. Depois de curar, tire o anel.
+6. Base no fundo do compartimento da esquerda, rotor no ferrolho, tampa por cima (o duto aponta para a parede da
    divisória). Encha o tubo de sucção de água, tampe a ponta com o dedo e encaixe no soquete da tampa debaixo d'água.
-6. Motor no suporte (sem calço) e o suporte encostado embaixo do sump, sob o rotor: os ímãs centralizam sozinhos.
+7. Motor no suporte (sem calço) e o suporte encostado embaixo do sump, sob o rotor: os ímãs centralizam sozinhos.
    Ligue (~3,3 V); depois teste com calços para achar o maior vão que ainda parte.
 
 ## Como funciona o airlift

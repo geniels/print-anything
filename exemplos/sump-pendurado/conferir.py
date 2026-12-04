@@ -19,7 +19,7 @@ CONJUNTOS = {   # o que fica montado junto (os dois tubos ocupam o mesmo lugar, 
 }
 FIXOS = ['Sump', 'Capa da bomba', 'Tampa do sump', 'Cesto de midia']
 PERMITIDAS = {('Capa da bomba', 'Sump')}   # costelas de pressão da capa: 0,3 mm de aperto de propósito
-BOMBA = ['Tubo de succao M', 'Filtro do airlift', 'Bomba M - base', 'Bomba M - rotor', 'Bomba M - tampa',
+BOMBA = ['Tubo de succao M', 'Filtro do airlift', 'Bomba M - base', 'Bomba M - rotor', 'Bomba M - bucha', 'Bomba M - tampa',
          'Bomba M - disco do motor', 'Bomba M - suporte do motor']
 IMPRESSAS = FIXOS + CONJUNTOS['aquário 17,5'] + CONJUNTOS['aquário 40'] + BOMBA
 
@@ -90,15 +90,15 @@ zj = min(z / 10 for z in range(-300, 0) if solido(t, 46.5, 32.5, z / 10))
 req('B2', 'sucção: encaixe tubo/tampa abaixo da água com a bomba parada (Z -20)', zj <= AGUA_AQUARIO - 3, f'Z {zj:+}')
 mm = app.measureManager
 folgas = [round(mm.measureMinimumDistance(body('Bomba M - rotor'), body(n)).value * 10, 2) for n in ('Bomba M - base', 'Bomba M - tampa')]
-req('B3', 'rotor: folga >= 0,35 mm para a base e a tampa (só encosta no ferrolho)', min(folgas) >= 0.35, f'{folgas} mm')
+req('B3', 'rotor: folga >= 0,7 mm para a base e a tampa (só encosta no ferrolho)', min(folgas) >= 0.7, f'{folgas} mm')
 imas = sorted(caixa_mm(b)[2] for b in R.bRepBodies if b.name.startswith('Ima de HD'))
 vao = round(imas[2] - (imas[0] + 4), 2)
 req('B4', 'vão entre os ímãs sem calço <= 6 mm', vao <= 6, f'{vao} mm')
 b = body('Bomba M - base')
 piso = all(solido(b, 25 + r * math.cos(g * math.pi / 12), 32.5 + r * math.sin(g * math.pi / 12), -52.4) for r in (6, 10, 14, 18) for g in range(24))
 furo = round(2 * min(r / 100 for r in range(0, 400) if solido(b, 25 + r / 100, 32.5, -50)), 2)
-req('B5', 'base: piso inteiro em volta do pino e furo >= 3,5 mm (entra sem força)', piso and furo >= 3.5, f'piso {"inteiro" if piso else "vazado"}, furo {furo} mm')
-sob = sobreposicoes(BOMBA + FIXOS + ['Motor FF-180 embaixo (ref)', 'Ferrolho SC (ref)', 'Toquinho inox Ø2 x 4 (ref)'])
+req('B5', 'base: piso inteiro em volta do pino e furo >= 3,7 mm (entra sem força)', piso and furo >= 3.7, f'piso {"inteiro" if piso else "vazado"}, furo {furo} mm')
+sob = sobreposicoes(BOMBA + FIXOS + ['Motor FF-180 embaixo (ref)', 'Ferrolho SC (ref)', 'Toquinho inox Ø2 x 3 (ref)'])
 req('R5', 'bomba magnética: nenhuma peça montada invade outra', not sob, '; '.join(sob) or 'nenhuma')
 
 for n in IMPRESSAS:

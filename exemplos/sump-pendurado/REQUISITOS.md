@@ -17,9 +17,9 @@ Cada requisito diz de onde veio, para ninguém tirar sem saber por que ele exist
 | R6 | Cada peça cabe na mesa de 220 mm com brim de 5 mm | — |
 | B1 | Sucção: parede ≥ 2 mm em volta do canal acima da água | acima da água ela trabalha em vácuo: parede porosa puxa ar e a bomba perde a escorva |
 | B2 | Sucção: encaixe tubo/tampa abaixo da água com a bomba parada (Z ≤ −23) | lá a pressão dentro é positiva e não entra ar; antes, uma junta acima d'água puxava ar e a bomba não voltava depois de falta de luz |
-| B3 | Rotor com ≥ 0,35 mm de folga para a base e a tampa: só apoia no ferrolho | qualquer plástico encostando gasta com a força dos ímãs |
+| B3 | Rotor com ≥ 0,7 mm de folga para a base e a tampa: só apoia no ferrolho | com 0,4 mm o rotor raspou e o usuário cortou 2 mm das pás |
 | B4 | Vão entre os ímãs sem calço ≤ 6 mm | mais que isso os pedaços de HD podem não arrastar o rotor na partida |
-| B5 | Base com piso inteiro em volta do pino; furo do ferrolho ≥ 3,5 mm (entra sem força, colado com gabarito) | com 3 braços de 1,2 mm o pino balançava e o rotor raspava; forçar o ferrolho no furo Ø3,2 estufou o fundo e a base não assentou |
+| B5 | Base com piso inteiro em volta do pino; furo do ferrolho ≥ 3,7 mm (entra sem força, colado com gabarito) | com 3 braços de 1,2 mm o pino balançava e o rotor raspava; forçar o ferrolho no furo Ø3,2 estufou o fundo e a base não assentou |
 | R7 | Vazão do bico ≤ 12 mm³/s no PETG | o perfil da Creality deixava 28; o preenchimento sólido saía a 23 mm³/s e a parede fina ficava porosa |
 
 ## Conferidos à mão (quando a peça for mexida)
