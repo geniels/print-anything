@@ -47,7 +47,7 @@ o rotor tem outros 2 ímãs **fechados no plástico** e acompanha o disco atrav�
 - **Caminho da água:** filtro no pé do tubo (dentro do aquário) → tubo de sucção por cima do vidro e da parede do
   sump → encaixe na tampa da voluta (sob a água) → duto até o olho do rotor → rotor → janela da carcaça → compartimento
   da esquerda → por baixo da 1ª divisória → cesto → por cima da 2ª → bica.
-- **Rotor:** Ø34, 6 pás retas de 10 mm (gira para os dois lados; se a vazão sair fraca, inverta os fios do motor).
+- **Rotor:** Ø34, 6 pás retas de 9 mm (gira para os dois lados; se a vazão sair fraca, inverta os fios do motor).
   Gira num **ferrolho de conector SC** (cerâmica Ø2,5 × 8, metal Ø3 × 4,5), colado com epóxi num furo Ø3,8 da base.
   O furo do rotor fica numa **bucha** trocável (5 impressas, furo 2,7 a 3,1: use a que gira solta com menos balanço).
   Apoia **só na ponta da cerâmica**, por um toquinho de raio de bicicleta de inox (Ø2 × 3 mm, ponta lixada reta) colado
@@ -63,6 +63,9 @@ o rotor tem outros 2 ímãs **fechados no plástico** e acompanha o disco atrav�
   entrar ar.
 
 **Montagem da bomba:**
+
+![Montagem em 8 passos](montagem_bomba.png)
+
 1. **Polaridade (antes de imprimir):** junte os ímãs em 2 pilhas de 2 (eles se atraem). Em cada pilha, marque com
    caneta a face de cima de cada ímã ("C"). O de baixo vai no disco do motor e o de cima no rotor. Encoste as faces
    C dos dois ímãs de baixo: têm que se **atrair** (polos opostos). Se repelirem, vire uma pilha inteira e remarque.
