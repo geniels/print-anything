@@ -57,7 +57,7 @@ MESAS = [
     # bomba com acoplamento magnético (no lugar do tubo do airlift; o filtro é o mesmo da Mesa2)
     ('Mesa3_Bomba_Magnetica.3mf', False, ['M3_Tubo_Succao_deitado.stl', 'M3_Base.stl', 'M3_Rotor_pausa_Z5.stl', 'M3_Tampa.stl',
                                           'M3_Disco_Motor_virado.stl', 'M3_Suporte_Motor.stl', 'M3_Calco_1mm.stl',
-                                          'M3_Calco_1mm.stl', 'M3_Calco_2mm.stl']),
+                                          'M3_Calco_1mm.stl', 'M3_Calco_2mm.stl', 'M3_Gabarito_Pino_virado.stl']),
 ]
 PAUSAS = {'Mesa3_Bomba_Magnetica.3mf': ['5']}   # pôr os ímãs no rotor antes da camada que fecha os bolsos
 MAIS_LEVE = {}

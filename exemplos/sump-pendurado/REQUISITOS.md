@@ -4,7 +4,7 @@ Toda mudança é conferida contra a lista **inteira**, não só contra o problem
 Cada requisito diz de onde veio, para ninguém tirar sem saber por que ele existe.
 
 ## Conferidos por script (rodar antes de exportar)
-- `conferir.py` no Fusion: R1 a R6 e B1 a B4.
+- `conferir.py` no Fusion: R1 a R6 e B1 a B5.
 - `gerar_mesas.py`: R7, no gcode fatiado.
 
 | # | Requisito | Por quê (o que aconteceu) |
@@ -19,6 +19,7 @@ Cada requisito diz de onde veio, para ninguém tirar sem saber por que ele exist
 | B2 | Sucção: encaixe tubo/tampa abaixo da água com a bomba parada (Z ≤ −23) | lá a pressão dentro é positiva e não entra ar; antes, uma junta acima d'água puxava ar e a bomba não voltava depois de falta de luz |
 | B3 | Rotor com ≥ 0,35 mm de folga para a base e a tampa: só apoia no ferrolho | qualquer plástico encostando gasta com a força dos ímãs |
 | B4 | Vão entre os ímãs sem calço ≤ 6 mm | mais que isso os pedaços de HD podem não arrastar o rotor na partida |
+| B5 | Base com piso inteiro em volta do pino; furo do ferrolho ≥ 3,5 mm (entra sem força, colado com gabarito) | com 3 braços de 1,2 mm o pino balançava e o rotor raspava; forçar o ferrolho no furo Ø3,2 estufou o fundo e a base não assentou |
 | R7 | Vazão do bico ≤ 12 mm³/s no PETG | o perfil da Creality deixava 28; o preenchimento sólido saía a 23 mm³/s e a parede fina ficava porosa |
 
 ## Conferidos à mão (quando a peça for mexida)

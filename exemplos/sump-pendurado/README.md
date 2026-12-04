@@ -15,7 +15,7 @@ Regra: **menor número de mesas** (cama 220 × 220), separando só quando a conf
 |---|---|---|---|---|---|
 | 1 | `3mf/Mesa1_Sump.3mf` | Sump (185 × 91 × 80 mm) | ~6h05 | ~180 g | suporte em árvore, só na mesa e só onde precisa (garras, bica, dobradiça) |
 | 2 | `3mf/Mesa2_Demais_Pecas.3mf` | Tampa e capa (viradas), cesto, tubo do airlift (deitado), filtro | ~4h15 | ~135 g | — |
-| 3 | `3mf/Mesa3_Bomba_Magnetica.3mf` | Tubo de sucção (deitado), base, rotor, tampa da voluta, disco e suporte do motor, 3 calços | ~2h26 | ~62 g | **pausa em Z 5 mm** para pôr os ímãs no rotor |
+| 3 | `3mf/Mesa3_Bomba_Magnetica.3mf` | Tubo de sucção (deitado), base, rotor, tampa da voluta, disco e suporte do motor, 3 calços, gabarito do pino | ~2h41 | ~69 g | **pausa em Z 5 mm** para pôr os ímãs no rotor |
 
 O sump fica sozinho porque só ele precisa de suporte. Com a bomba magnética, o tubo do airlift da Mesa 2 não é usado
 (o filtro é o mesmo).
@@ -48,7 +48,7 @@ o rotor tem outros 2 ímãs **fechados no plástico** e acompanha o disco atrav�
   sump → encaixe na tampa da voluta (sob a água) → duto até o olho do rotor → rotor → janela da carcaça → compartimento
   da esquerda → por baixo da 1ª divisória → cesto → por cima da 2ª → bica.
 - **Rotor:** Ø34, 6 pás retas de 10 mm (gira para os dois lados; se a vazão sair fraca, inverta os fios do motor).
-  Gira num **ferrolho de conector SC** (zircônia Ø2,5, preso pela peça de metal Ø3 × 5 num furo Ø3,2 da base) e
+  Gira num **ferrolho de conector SC** (zircônia Ø2,5, preso pela peça de metal Ø3 × 5 num furo Ø3,6 da base, com epóxi) e
   apoia **só na ponta dele**, por um toquinho de raio de bicicleta de inox (Ø2 × 3 mm, ponta lixada reta) colado no
   fundo do furo do rotor. Os ímãs puxam o rotor para baixo; cerâmica contra inox, molhado, não gasta como plástico.
   Folga de 0,4 mm para a base e a tampa: o rotor não encosta em mais nada.
@@ -69,7 +69,8 @@ o rotor tem outros 2 ímãs **fechados no plástico** e acompanha o disco atrav�
    superbonder, e continue a impressão na tela da impressora.
 3. **Disco do motor:** ímãs de baixo nos bolsos com a face C para fora (do lado que fica virado para o fundo do sump),
    colados; o disco vai no latão do motor com epóxi.
-4. **Base:** cole a peça de metal do ferrolho no furo do centro (cerâmica para cima). Cole o toquinho de inox no
+4. **Base:** apoie numa mesa plana, ponha epóxi no furo do centro e o ferrolho (cerâmica para cima; entra **sem força**).
+   Encaixe o **gabarito** na borda da carcaça, com a cerâmica no furo dele, e deixe curar. Cole o toquinho de inox no
    fundo do furo do rotor.
 5. Base no fundo do compartimento da esquerda, rotor no ferrolho, tampa por cima (o duto aponta para a parede da
    divisória). Encha o tubo de sucção de água, tampe a ponta com o dedo e encaixe no soquete da tampa debaixo d'água.
