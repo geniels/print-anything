@@ -100,15 +100,19 @@ bomba**: base, rotor, tampa da voluta e tubo de sucção são os mesmos.
   gira. Tudo subiu 2 mm em relação à primeira bomba para a mangueira ficar 3 mm acima da água (B6); sobram 3 mm entre
   os terminais do motor e o teto da capa.
 
-**Montagem:**
-1. Tire o disco dos ímãs do latão do motor (água quente amolece a cola; ou corte o disco). Cole a luva do motor no
-   latão com epóxi, rente à ponta.
+**Montagem** (as luvas Ø7 não passam no furo Ø6,1 do adaptador nem no furo Ø3 da tampa: a ordem importa):
+
+![Montagem do acople em 6 passos](montagem_acople.png)
+
+1. Tire o disco dos ímãs do latão (água quente amolece a cola; ou corte o disco). Ponha o motor no adaptador e só
+   depois cole a luva do motor no latão com epóxi, rente à ponta.
 2. Numa **bucha reserva**, fure a tampinha de 0,8 mm do topo com broca de 2 mm. Cole o raio (53 mm, ponta lixada reta)
-   passando pela bucha, com 0,5 mm de ponta para fora embaixo (igual ao toquinho). Cole a luva do eixo na outra ponta.
-3. Fure a tampa da voluta no centro do teto do duto com broca de 3 mm.
-4. Bucha no rotor por baixo, como antes; base, rotor e tampa no lugar, com o raio saindo pelo furo.
-5. Mangueira na luva do eixo (ponta em água quente para entrar). Torre por cima, encaixada no duto; adaptador com o
-   motor parafusado na torre: a luva do motor entra na mangueira.
+   passando pela bucha, com 0,5 mm de ponta para fora embaixo (igual ao toquinho).
+3. Fure o centro do teto do duto da tampa da voluta com broca de 3 mm. Bucha no rotor por baixo, como antes; base,
+   rotor e tampa no lugar, com o raio saindo pelo furo.
+4. Só agora cole a luva do eixo na ponta do raio. Ponha ~13 mm de mangueira nela (ponta em água quente).
+5. Torre por cima, com a porta encaixada no duto; adaptador com o motor parafusado na torre (3 × M3): a luva do motor
+   entra na mangueira (as duas luvas têm chanfro de entrada).
 6. Ligue em ~3 V. O rotor fica preso na altura pela mangueira; se ele subir com a água, empurre a mangueira um pouco
    mais na luva do motor.
 
