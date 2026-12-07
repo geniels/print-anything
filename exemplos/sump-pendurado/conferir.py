@@ -21,7 +21,8 @@ FIXOS = ['Sump', 'Capa da bomba', 'Tampa do sump', 'Cesto de midia']
 PERMITIDAS = {('Capa da bomba', 'Sump')}   # costelas de pressão da capa: 0,3 mm de aperto de propósito
 BOMBA = ['Tubo de succao M', 'Filtro do airlift', 'Bomba M - base', 'Bomba M - rotor', 'Bomba M - bucha', 'Bomba M - tampa',
          'Bomba M - disco do motor', 'Bomba M - suporte do motor']
-IMPRESSAS = FIXOS + CONJUNTOS['aquário 17,5'] + CONJUNTOS['aquário 40'] + BOMBA
+ACOPLE = ['Bomba M - torre', 'Bomba M - luva do motor', 'Bomba M - luva do eixo']   # motor em cima, mangueira até o raio
+IMPRESSAS = FIXOS + CONJUNTOS['aquário 17,5'] + CONJUNTOS['aquário 40'] + BOMBA + ACOPLE
 
 
 def solido(b, x, y, z): return dentro(b, x, y, z)
@@ -100,6 +101,11 @@ furo = round(2 * min(r / 100 for r in range(0, 400) if solido(b, 25 + r / 100, 3
 req('B5', 'base: piso inteiro em volta do pino e furo >= 3,7 mm (entra sem força)', piso and furo >= 3.7, f'piso {"inteiro" if piso else "vazado"}, furo {furo} mm')
 sob = sobreposicoes(BOMBA + FIXOS + ['Motor FF-180 embaixo (ref)', 'Ferrolho SC (ref)', 'Toquinho inox Ø2 x 3 (ref)'])
 req('R5', 'bomba magnética: nenhuma peça montada invade outra', not sob, '; '.join(sob) or 'nenhuma')
+sob = sobreposicoes(BOMBA[:6] + ACOPLE + FIXOS + ['Adaptador do motor', 'Motor FF-180 (ref)', 'Ferrolho SC (ref)',
+                                                'Eixo - raio inox Ø2 x 53 (ref)', 'Mangueira de silicone ~13 mm (ref)'])
+req('R5', 'bomba com mangueira: nenhuma peça montada invade outra', not sob, '; '.join(sob) or 'nenhuma')
+zm = caixa_mm(body('Mangueira de silicone ~13 mm (ref)'))[2]
+req('B6', 'mangueira do acople >= 2 mm acima da água do sump (não gira na água nem espirra no motor)', zm >= AGUA_SUMP + 2, f'Z {zm:+}')
 
 for n in IMPRESSAS:
     c = caixa_mm(body(n))

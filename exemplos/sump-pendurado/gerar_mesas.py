@@ -59,6 +59,8 @@ MESAS = [
                                           'M3_Disco_Motor_virado.stl', 'M3_Suporte_Motor.stl', 'M3_Calco_1mm.stl',
                                           'M3_Calco_1mm.stl', 'M3_Calco_2mm.stl', 'M3_Gabarito_Pino.stl', 'M3_Bucha_furo_27.stl', 'M3_Bucha_furo_28.stl',
                                           'M3_Bucha_furo_29.stl', 'M3_Bucha_furo_30.stl', 'M3_Bucha_furo_31.stl']),
+    # acople por mangueira: motor em cima no adaptador antigo, sem ímãs (usa base, rotor, tampa e tubo da Mesa3)
+    ('Extra_Acople_Mangueira.3mf', False, ['M3_Torre_Motor.stl', 'M3_Luva_Motor.stl', 'M3_Luva_Eixo.stl']),
 ]
 PAUSAS = {'Mesa3_Bomba_Magnetica.3mf': ['5']}   # pôr os ímãs no rotor antes da camada que fecha os bolsos
 MAIS_LEVE = {}

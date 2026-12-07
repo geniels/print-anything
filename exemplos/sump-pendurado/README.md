@@ -16,6 +16,7 @@ Regra: **menor número de mesas** (cama 220 × 220), separando só quando a conf
 | 1 | `3mf/Mesa1_Sump.3mf` | Sump (185 × 91 × 80 mm) | ~6h05 | ~180 g | suporte em árvore, só na mesa e só onde precisa (garras, bica, dobradiça) |
 | 2 | `3mf/Mesa2_Demais_Pecas.3mf` | Tampa e capa (viradas), cesto, tubo do airlift (deitado), filtro | ~4h15 | ~135 g | — |
 | 3 | `3mf/Mesa3_Bomba_Magnetica.3mf` | Tubo de sucção (deitado), base, rotor, tampa da voluta, disco e suporte do motor, 3 calços, gabarito do pino, 5 buchas | ~2h37 | ~67 g | **pausa em Z 5 mm** para pôr os ímãs no rotor |
+| extra | `3mf/Extra_Acople_Mangueira.3mf` | Torre do motor, luva do motor, luva do eixo (motor em cima, ligado ao rotor por mangueira) | ~1h02 | ~20 g | — |
 
 O sump fica sozinho porque só ele precisa de suporte. Com a bomba magnética, o tubo do airlift da Mesa 2 não é usado
 (o filtro é o mesmo).
@@ -81,6 +82,35 @@ o rotor tem outros 2 ímãs **fechados no plástico** e acompanha o disco atrav�
    divisória). Encha o tubo de sucção de água, tampe a ponta com o dedo e encaixe no soquete da tampa debaixo d'água.
 7. Motor no suporte (sem calço) e o suporte encostado embaixo do sump, sob o rotor: os ímãs centralizam sozinhos.
    Ligue (~3,3 V); depois teste com calços para achar o maior vão que ainda parte.
+
+## Bomba com acople por mangueira (motor em cima)
+A bomba magnética funcionou 2 minutos e travou: os ímãs puxam o rotor e o eixo do motor com 0,5 a 1,5 kg, o rotor
+tomba sobre o pino de um ponto e a bucha gasta. Esta versão tira os ímãs e **não precisa reimprimir o sump nem a
+bomba**: base, rotor, tampa da voluta e tubo de sucção são os mesmos.
+
+- **Eixo:** raio de bicicleta inox Ø2 × 53 mm, colado numa bucha reserva no lugar do toquinho. A ponta (lixada reta)
+  apoia na cerâmica do ferrolho como o toquinho; o raio sobe pelo olho do rotor e sai por um furo Ø3 no centro do
+  teto do duto da tampa (debaixo d'água: no máximo entra um pouco de água do próprio sump, sem ar).
+- **Mangueira:** ~13 mm da mangueira de silicone da bomba de ar, ligando duas **luvas Ø7** (a mangueira prende bem em
+  Ø6–7, como na espiga do airlift; no latão Ø5 ela fica solta). Luva do motor colada no latão (furo Ø5,2, epóxi);
+  luva do eixo colada na ponta do raio (furo Ø2,2). Ficam ~3 mm de mangueira livre entre as luvas: é ali que ela
+  dobra e absorve o desalinhamento e os pulsos do motor, que derrubaram a v3 rígida (lâmina batendo no rasgo).
+- **Motor:** seco, em cima, no **mesmo adaptador** da primeira bomba (3 parafusos M3). A **torre nova** apoia na tampa
+  da voluta: o colar abraça o duto redondo (0,25 mm de folga) e a porta encaixa no duto reto, então ela centra e não
+  gira. Tudo subiu 2 mm em relação à primeira bomba para a mangueira ficar 3 mm acima da água (B6); sobram 3 mm entre
+  os terminais do motor e o teto da capa.
+
+**Montagem:**
+1. Tire o disco dos ímãs do latão do motor (água quente amolece a cola; ou corte o disco). Cole a luva do motor no
+   latão com epóxi, rente à ponta.
+2. Numa **bucha reserva**, fure a tampinha de 0,8 mm do topo com broca de 2 mm. Cole o raio (53 mm, ponta lixada reta)
+   passando pela bucha, com 0,5 mm de ponta para fora embaixo (igual ao toquinho). Cole a luva do eixo na outra ponta.
+3. Fure a tampa da voluta no centro do teto do duto com broca de 3 mm.
+4. Bucha no rotor por baixo, como antes; base, rotor e tampa no lugar, com o raio saindo pelo furo.
+5. Mangueira na luva do eixo (ponta em água quente para entrar). Torre por cima, encaixada no duto; adaptador com o
+   motor parafusado na torre: a luva do motor entra na mangueira.
+6. Ligue em ~3 V. O rotor fica preso na altura pela mangueira; se ele subir com a água, empurre a mangueira um pouco
+   mais na luva do motor.
 
 ## Como funciona o airlift
 - **Água:** o ar entra no pé do tubo, dentro do aquário. A coluna com bolhas fica mais leve, sobe, passa por cima do
