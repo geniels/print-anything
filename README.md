@@ -65,3 +65,6 @@ python -m unittest discover tests
   mas não foram testadas.
 - Validado na interface do OrcaSlicer 2.4 (nov/2026): o `.3mf` abre com os perfis e valores certos, sem
   campos marcados como alterados. Mesmo assim, confira antes de imprimir (lista na skill, seção 6).
+
+## Licença
+MIT: veja [LICENSE](LICENSE).
