@@ -1,6 +1,6 @@
 {
   "name": "print-anything",
-  "version": "0.11.2",
+  "version": "0.11.3",
   "description": "Projeta peças para impressão 3D no Fusion 360 (MCP) e gera projetos .3mf do OrcaSlicer prontos para auditar.",
   "author": { "name": "geniels" },
   "keywords": ["3d-printing", "fusion360", "orcaslicer", "petg"]

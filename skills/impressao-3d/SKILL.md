@@ -32,15 +32,11 @@ Cada etapa tem uma conferência; não pule nenhuma, porque cada uma pegou um err
 |---|---|
 | Encaixe em peça rígida **bem medida** (outra impressa, placa, motor medido) | 0,2 mm de folga por lado |
 | Encaixe deslizante entre **duas peças impressas** (tubo em soquete, bocal) | 0,2 mm por lado e parede ≥ 2 mm em volta; 0,1 por lado travou e precisou lixar, e a parede de 1,5 mm quebrou |
-| Sede de válvula ou superfície que precisa vedar | imprima com a face de vedação **para cima** (topo + ironing), nunca como parede: linhas de camada viram canais de vazamento |
 | Trava ou guia pequena que segura peça móvel (disco, mola, esfera) | canto **maciço** (triângulo preso nas paredes) com lábio a 45°, nunca coluna fina com dedo: coluna de 2 × 2 mm com dedo para dentro quebrou ao montar o disco |
-| Bomba d'água impressa movida por motor DC | **evitar acoplamento rígido nas duas pontas** com várias peças impressas entre motor e rotor: rotor colado no motor (60 mm em balanço) raspou; eixo fixo (raio de bicicleta) + lâmina em rasgo com 0,5 mm de folga parou embaixo mas bateu em cima (o torque do motor DC pulsa) e queimou o motor. Para vazão baixa (aquário pequeno), **airlift**: tubo impresso com canal de ar na parede e bomba de ar USB; ar entrando com submersão ≥ 0,6 da altura total; bolha grande, sem pedra porosa; boca de saída ≥ 3 mm abaixo d'água e uma chaminé de respiro para o ar (com a boca 3 mm acima d'água as bolhas estouravam e respingavam para fora). Se precisar de rotor: **acoplamento magnético através de parede inteira** (motor seco do outro lado, sem furo nem vedação; desalinhamento de 1 mm não importa) |
-| Rotor puxado por ímã | a atração (pedaços de ímã de HD 10 × 10 × 4 a ~5 mm: ~0,5–1,5 kg) vira carga no apoio: **duro contra duro** (ferrolho de conector SC de zircônia Ø2,5 + toquinho de inox), nunca ponta em plástico; ≥ 0,35 mm de folga para o resto; vão ajustável por calços (o menor puxão que ainda parte) |
 | Furo de giro justo (pino medido) | não nasça de teto plano (a 1ª volta cai e fecha o furo: Ø2,9 não entrou em Ø2,5); entrada em cone e bucha separada em 5 medidas (+0,2 a +0,6), o usuário escolhe |
-| Pino de apoio de rotor | piso inteiriço em volta (braços finos balançam); furo cego com 0,3 mm por lado + epóxi e **gabarito** que segura a ponta: pino forçado em furo cego estufa o fundo |
-| Ímã dentro de peça que vai na água | bolso fechado: 0,2 mm mais alto que o ímã e **pausa** antes da camada que fecha (`orca_projeto.py --pausa Z`); ímã quebrado tem neodímio exposto e enferruja |
 | Piso vazado sobre costelas (cesto, grelha) | barra mais larga que a costela embaixo = balanço dos dois lados; 2 mm em barra de 76 mm curvou, o bico arrastou e fez um ninho de fios (2 vezes no mesmo ponto). Chanfro 45° da costela até a barra |
 | Degrau por dentro de peça oca (bocal sobre gaiola, soquete sobre canal) | a parede de cima precisa apoiar na de baixo: funil a 45° ou preencher até a mesa; confira com `stl_balancos.py` antes de gerar a mesa |
+| Água, ar, bomba, rotor, ímã, mangueira, vedação | regras testadas em [agua-e-bombas.md](agua-e-bombas.md): leia antes de projetar |
 | Encaixe em medida que **varia ou não foi confirmada** (vidro, motor ainda sem medir) | 0,5 mm por lado |
 | Furo para colar eixo com epóxi | +0,1 mm por lado sobre o eixo (ex.: eixo Ø2,0 → furo Ø2,2) |
 | Acoplar peça no eixo de motor reaproveitado | use a bucha/polia que já vem no eixo se for centrada (mais área de cola); parte fora de centro: corte e ligue o motor para ver se a vibração sumiu |
@@ -60,7 +56,6 @@ Cada etapa tem uma conferência; não pule nenhuma, porque cada uma pegou um err
 | Inserto M3 de cravar a quente | furo Ø4,0–4,2, parede ≥ 2 mm em volta |
 | Canto que segura carga | raio na raiz (R1 já reduz muito o pico), mais largura e espessura |
 | Peça com água / que segura rosca | 4 paredes, 5 camadas de topo e fundo |
-| Canal fechado dentro da parede (ar ou água que precisa vedar) | ≥ 2 mm em volta, **inclusive no lado que vira o topo da peça**: com 1,2 mm o topo da nervura do airlift (última camada do tubo deitado) saiu poroso e vazou ar |
 | PETG em peça que veda (Ender-3 V3 KE) | vazão máxima de 12 mm³/s (`filament_max_volumetric_speed`): o perfil da Creality deixa 28, e o preenchimento sólido a 23 mm³/s saiu poroso |
 | Segurar placa ou peça | moldura que **copia o contorno real**, 0,2 mm de folga, aba de 1 mm; ranhura reta só para peça retangular |
 | Tampa por pressão | lábio 1,2 mm × 1,5 mm, 0,2 mm de folga por lado (encaixou de primeira) + pé de elefante 0,15 |
@@ -68,10 +63,21 @@ Cada etapa tem uma conferência; não pule nenhuma, porque cada uma pegou um err
 | Janela de LED | furo Ø3 + pedaço de filamento transparente 1,75 mm como guia de luz |
 | Fio soldado saindo da case | rasgo aberto por cima (o fio deita depois de soldado) + alívio de tração |
 | Componente que esquenta | frestas de ventilação em cima dele |
-| Espiga de mangueira | copie a medida de uma peça que já vedou com a mesma mangueira. Nível 5/16" (furo ~8): corpo Ø8,2, anéis em rampa Ø9,0 → Ø8,2 em 1,5 mm, furo Ø6 (testado). Encaixe com a ponta em água quente |
 | Dobradiça de tampa | o pino não define a altura: furo **oval na peça móvel**. Furo deitado cede 0,1–0,2 mm, e a alavanca multiplica (0,2 mm a 4 mm da borda → ~3 mm de fresta a 65 mm) |
 | Capa/tampa que encaixa por cima | lábio de ≥5 mm dentro da parede com **costelas de pressão** (1 mm de largura, 0,3 mm de aperto, rampa de entrada); lábio de 1,5 mm com folga cai |
-| Bomba fora do reservatório (sifão) | nenhuma junta acima da água (puxa ar e perde a escorva); tubo rígido com encaixe abaixo do nível mínimo + válvula de pé (disco de borracha solto em câmara) |
+
+**Peça à mostra** (letreiro, decoração; resultados de um letreiro de letras soltas de 12 mm, PETG na Ender-3 V3 KE):
+1. Face à mostra **virada para a mesa**: é a mais lisa. Gire 180° (não espelhe) e ponha o chanfro de 1–1,2 mm na
+   borda dessa face; ele faz o papel do pé de elefante. A versão com a frente para cima saiu pior.
+2. Laterais lisas: parede de fora 60 mm/s, de dentro 100, aceleração da de fora 2000, vazão máxima 12 mm³/s.
+   Com o padrão do processo da KE (200/300 mm/s, vazão 28), saíram faixas horizontais irregulares; a 60 ficou uniforme.
+3. Preenchimento baixo marca a parede: com 2 paredes e 5% crosshatch, cada letra teve uma linha diferente na lateral.
+   O crosshatch muda de ângulo com a altura (ali entre 3–6 e 8,6–11 mm). Use **3 paredes e preenchimento retilíneo**,
+   que tem ângulo fixo (+3 a 11 min por mesa; ainda sem impressão de confirmação).
+4. `overhang_fan_speed` igual à ventoinha normal: a ponte interna que fecha as costas subia para 90% e deixou uma
+   faixa brilhante perto do fundo.
+5. Letras de texto: `SketchText` nativo do Fusion com a fonte instalada (`fontName`) e `OffsetFacesFeature` para
+   engrossar. Com várias mesas, gere um gabarito de parede em PDF (folhas A4 com moldura tracejada) para alinhar.
 
 **Esforço:** faça a conta à mão quando houver carga (peso, alavanca, momento ÷ braço, σ = M / (b·t²/6)).
 Para PETG entre camadas, mire em ≤ 1/10 de ~20 MPa se a carga for contínua e na água (fluência).
@@ -98,6 +104,9 @@ Use o **MCP oficial da Autodesk** (Fusion: Preferências → Geral → API → F
   usuário está fazendo no Fusion.
 - `fusion_mcp_update`: `undo` / `redo` para desfazer um teste.
 - Sem o oficial, um MCP comunitário com `execute_code` também serve: `exec(open(...).read())` direto.
+- Se o cliente MCP do Claude Code der ECONNREFUSED com o Fusion escutando na 27182, com o OK do usuário para
+  mexer no Fusion: chame o mesmo servidor por HTTP JSON-RPC (POST `initialize` → `notifications/initialized` →
+  `tools/call`, cabeçalho `Mcp-Session-Id` da 1ª resposta, `Accept: application/json, text/event-stream`).
 1. **Volume:** depois de cada operação, compare `vol(corpo)` com a conta à mão. Diferença = geometria errada.
 2. **Interferência:** `interferencias()` com todas as peças do conjunto deve voltar vazia.
 3. **Movimento:** dobradiças e tampas, `teste_dobradica()` de 0 ao ângulo pedido; ajuste o batente.
@@ -148,6 +157,14 @@ O script resolve as armadilhas abaixo; se for gerar à mão, resolva todas:
 - Confira no G-code: `M190 S<mesa>` e `M109 S<bico>` têm de bater com o pedido.
 - Com essas correções, o .3mf foi validado na interface do Orca 2.4: abre com os valores certos e sem seta laranja.
 
+1. O script fatia com `--arrange 1`, que pode **girar** a peça (o "p" girado encostou na borda da mesa). Peça que
+   precisa ficar como foi exportada: no .3mf, ponha a transformação do item como identidade, centralize na mesa
+   e fatie de novo com `--arrange 0 --slice 0 --export-3mf`.
+2. Impressora do usuário sem pai de sistema (cópia com `inherits` vazio, ex.: para envio direto): o script não aceita.
+   Gere com a de sistema e troque no .3mf: `printer_settings_id`, `inherits_group[-1] = ''`, `host_type`. Depois fatie
+   de novo e refaça `different_settings_to_system` (impressora: `''`). Trocar a impressora no Orca volta o processo
+   para o padrão e perde os ajustes.
+
 Nunca grave perfis direto em `%APPDATA%\OrcaSlicer\user\<id>`: a sincronização na nuvem apaga.
 Para o usuário importar um perfil: JSON com `"type"` em Arquivo → Importar → Importar configurações.
 
@@ -161,6 +178,12 @@ nunca envie para a impressora daqui.
 4. Processo: paredes, preenchimento, brim, suporte. 5. Passar as camadas na visualização. 6. Fatiar de novo se mudou algo.
 Alerta de suporte do fatiador: rode `stl_balancos.py` e explique cada região antes de mandar ignorar.
 Nunca ponha suporte em cavidade fechada (entre pás de rotor, dentro de saia): não sai.
+A barra de cima pode mostrar o nome do perfil pai (ex.: "0.20mm Standard") com os valores do projeto como
+modificações: não clique em ↺; confira um valor alterado (ex.: Velocidade → Parede externa).
+
+## 6b. Defeito na peça impressa
+Antes de mudar configuração, siga [defeitos-na-impressao.md](defeitos-na-impressao.md). Ele cobre: o G-code camada a
+camada, a malha da mesa lida na impressora, o log do sensor e a calibração só uma vez.
 
 ## 7. PETG sem empenar
 Mesa 75–80 °C, ventoinha desligada nas 3 primeiras camadas e ≤50% depois, brim 5 mm por fora, primeira
