@@ -66,5 +66,8 @@ python -m unittest discover tests
 - Validado na interface do OrcaSlicer 2.4 (nov/2026): o `.3mf` abre com os perfis e valores certos, sem
   campos marcados como alterados. Mesmo assim, confira antes de imprimir (lista na skill, seção 6).
 
+## Privacidade
+O plugin não coleta dados e não acessa a internet: veja [PRIVACY.md](PRIVACY.md).
+
 ## Licença
 MIT: veja [LICENSE](LICENSE).

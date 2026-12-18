@@ -1,11 +1,16 @@
 {
   "name": "print-anything",
-  "owner": { "name": "geniels" },
+  "owner": {
+    "name": "geniels"
+  },
   "plugins": [
     {
       "name": "print-anything",
       "source": "./",
       "description": "Projeta peças para impressão 3D no Fusion 360 (MCP) e gera projetos .3mf do OrcaSlicer prontos para auditar."
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Plugin de impressão 3D: projeta peças no Fusion 360 e gera projetos do OrcaSlicer prontos para imprimir, com regras testadas em impressões reais (PETG, Ender-3 V3 KE)."
+  }
 }
