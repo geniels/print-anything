@@ -14,12 +14,13 @@
    `BED_MESH_PROFILE LOAD=<nome>`, com uma malha salva com **outro nome que não `default`**
    (`BED_MESH_PROFILE SAVE=malha9` e depois `SAVE_CONFIG`). Veja o item 6.
 5. Comando para a impressora só com o OK do usuário, com ela parada e ele ao lado. Ler o estado dela é livre.
-6. **Ender-3 V3 KE: a tela calibra sozinha** na 1ª impressão depois de ligar ou reiniciar o Klipper (o `SAVE_CONFIG`
-   também reinicia). Não vem do G-code: o programa da tela chama `PRINT_CALIBRATION` (→ `CX_PRINT_LEVELING_CALIBRATION`
-   em `gcode_macro.cfg`). São ~5 min: o bico encosta na mesa (sensor de pressão) para medir o `z_offset`, depois uma
-   malha 5 × 5, e grava os dois (malha em `default`). No log começa com "Unknown command:WAIT_TEMP_END".
-   Isso apagou uma malha 9 × 9 salva em `default` e mudou o `z_offset` que o usuário tinha ajustado (2,25 → 2,22).
-   Antes de culpar o G-code por uma calibração, procure no `klippy.log` (`/server/files/logs/klippy.log`) por
-   `PRTOUCH` e `CXSAVE_CONFIG`.
+6. **Ender-3 V3 KE: a tela calibra sozinha antes de algumas impressões.** Não vem do G-code: dois arquivos com o
+   início idêntico, um calibrou e o outro não. O programa da tela chama `PRINT_CALIBRATION` (→
+   `CX_PRINT_LEVELING_CALIBRATION` em `gcode_macro.cfg`). São ~5 min: o bico encosta na mesa (sensor de pressão)
+   para medir o `z_offset`, depois uma malha 5 × 5, e grava os dois (malha em `default`). No log começa com
+   "Unknown command:WAIT_TEMP_END". Não segue regra fixa: rodou uma vez em 09/12 e em 18/12, e nas 5 impressões
+   de 21/12, sem reinício entre elas. Ela apagou uma malha 9 × 9 salva em `default`, e o `z_offset` que mede varia
+   de 2,15 a 2,26, enquanto o ajuste do usuário na 1ª camada ficou sempre em 2,25–2,27. Antes de culpar o G-code,
+   procure no `klippy.log` (`/server/files/logs/klippy.log`) por `PRTOUCH` e `CXSAVE_CONFIG`.
 7. `z_offset` do `[bltouch]` no Klipper: **valor maior = bico mais perto da mesa**. A malha é medida pelo sensor e
    não depende do `z_offset`: dá para ajustar o `z_offset` depois, na 1ª camada, sem refazer a malha.
