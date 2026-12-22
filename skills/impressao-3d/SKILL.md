@@ -78,6 +78,7 @@ Cada etapa tem uma conferência; não pule nenhuma, porque cada uma pegou um err
    faixa brilhante perto do fundo.
 5. Letras de texto: `SketchText` nativo do Fusion com a fonte instalada (`fontName`) e `OffsetFacesFeature` para
    engrossar. Com várias mesas, gere um gabarito de parede em PDF (folhas A4 com moldura tracejada) para alinhar.
+6. Frente para cima (chaveiro) ou duas cores sem trocador: [topo-e-duas-cores.md](topo-e-duas-cores.md).
 
 **Esforço:** faça a conta à mão quando houver carga (peso, alavanca, momento ÷ braço, σ = M / (b·t²/6)).
 Para PETG entre camadas, mire em ≤ 1/10 de ~20 MPa se a carga for contínua e na água (fluência).
@@ -183,7 +184,8 @@ modificações: não clique em ↺; confira um valor alterado (ex.: Velocidade �
 
 ## 6b. Defeito na peça impressa
 Antes de mudar configuração, siga [defeitos-na-impressao.md](defeitos-na-impressao.md). Ele cobre: o G-code camada a
-camada, a malha da mesa lida na impressora, o log do sensor e a calibração só uma vez.
+camada, a malha da mesa lida na impressora, o log do sensor, a calibração só uma vez e a que a tela
+da Ender-3 V3 KE faz sozinha.
 
 ## 7. PETG sem empenar
 Mesa 75–80 °C, ventoinha desligada nas 3 primeiras camadas e ≤50% depois, brim 5 mm por fora, primeira
