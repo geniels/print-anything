@@ -22,5 +22,12 @@
    de 21/12, sem reinício entre elas. Ela apagou uma malha 9 × 9 salva em `default`, e o `z_offset` que mede varia
    de 2,15 a 2,26, enquanto o ajuste do usuário na 1ª camada ficou sempre em 2,25–2,27. Antes de culpar o G-code,
    procure no `klippy.log` (`/server/files/logs/klippy.log`) por `PRTOUCH` e `CXSAVE_CONFIG`.
+   **Gatilho e teste:** enviado pelo Orca com "Enviar e imprimir" (host Creality Print), ela calibrou sempre;
+   iniciado pela tela com a caixa "calibrar" desmarcada, começou na hora. Teste na mesma mesa: com o valor dela
+   (2,224) a 1ª camada saiu com frestas pontilhadas entre o contorno e o preenchimento (bico alto); com o ajuste do
+   usuário (2,269) ficou fechada. Diferença de 0,045 mm. Para não calibrar sem mexer na impressora: no Orca use só
+   "Enviar" e inicie pela tela com a caixa desmarcada. Para desligar de vez: o corpo de `PRINT_CALIBRATION` no
+   `gcode_macro.cfg` (com cópia antes; ainda não testado). Na janela de envio do Orca 2.4.1 há "Calibrate before
+   printing", mas pelo código ela só vale para impressoras com CFS.
 7. `z_offset` do `[bltouch]` no Klipper: **valor maior = bico mais perto da mesa**. A malha é medida pelo sensor e
    não depende do `z_offset`: dá para ajustar o `z_offset` depois, na 1ª camada, sem refazer a malha.
