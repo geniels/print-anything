@@ -139,6 +139,8 @@ def main(argv=None):
     ap.add_argument('--suporte', action='store_true', help='suporte em árvore, só na mesa')
     ap.add_argument('--mesa', default='High Temp Plate', help='tipo de mesa (define a temperatura usada)')
     ap.add_argument('--sem-fatiar', action='store_true')
+    ap.add_argument('--manter-posicao', action='store_true',
+                    help='usa a posição que já está nos STLs (saída do encaixar_mesa.py) em vez de arrumar a mesa')
     ap.add_argument('--pausa', action='append', type=float, default=[], metavar='Z',
                     help='pausa antes de imprimir a camada que termina em Z mm (ex.: pôr ímã num bolso fechado)')
     ap.add_argument('--abrir', action='store_true',
@@ -171,14 +173,22 @@ def main(argv=None):
                 json.dump(dados, f, ensure_ascii=False, indent=1)
         cmd = [os.path.join(pasta_orca(), 'orca-slicer.exe'),
                '--load-settings', f"{arqs['maquina']};{arqs['processo']}",
-               '--load-filaments', arqs['filamento'], '--arrange', '1']
-        if not a.sem_fatiar:
+               '--load-filaments', arqs['filamento'], '--arrange', '0' if a.manter_posicao else '1']
+        if not a.sem_fatiar and not a.manter_posicao:
             cmd += ['--slice', '0']
         # O Orca solta G-code e log na pasta de saída e na pasta atual: trabalha no temporário, só o .3mf sai.
         cmd += ['--outputdir', tmp, '--export-3mf', os.path.basename(saida)]
         cmd += [os.path.abspath(s) for s in a.stls]
         r = subprocess.run(cmd, capture_output=True, text=True, errors='ignore', cwd=tmp)
         gerado = os.path.join(tmp, os.path.basename(saida))
+        if a.manter_posicao and r.returncode == 0 and os.path.exists(gerado):
+            # STL sem arrumar não é ligado à mesa: a segunda passada, sobre o próprio projeto, liga e fatia.
+            fatiar = [] if a.sem_fatiar else ['--slice', '0']
+            r = subprocess.run([cmd[0], '--arrange', '0', *fatiar, '--outputdir', tmp, '--export-3mf', 'passo2.3mf',
+                                gerado], capture_output=True, text=True, errors='ignore', cwd=tmp)
+            os.remove(gerado)
+            if os.path.exists(os.path.join(tmp, 'passo2.3mf')):
+                shutil.move(os.path.join(tmp, 'passo2.3mf'), gerado)
         if os.path.exists(gerado):
             os.makedirs(os.path.dirname(saida), exist_ok=True)
             shutil.move(gerado, saida)

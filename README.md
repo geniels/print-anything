@@ -19,11 +19,14 @@ aquário pendurado com bomba impressa. Cada regra e cada script aqui resolve um 
 | `scripts/orca_projeto.py` | Gera o `.3mf` do Orca com perfis completos, ajustes, tipo de mesa e já fatiado; confere temperaturas no G-code. |
 | `scripts/abrir_no_orca.py` | Abre um `.3mf` pronto na interface do Orca para a auditoria (o `orca_projeto.py --abrir` gera e abre). Imprimir é sempre no botão do Orca. |
 | `scripts/orca_perfis.py` | Resolve a herança de perfis do Orca dentro da marca certa e calcula o que difere do perfil de sistema. |
+| `scripts/encaixar_mesa.py` | Encaixa muitas peças soltas no menor número de mesas pela silhueta, só com giro de 0 ou 180°. O `orca_projeto.py --manter-posicao` usa a posição gravada. |
+| `scripts/comparar_fontes.py` | Compara fontes candidatas com o texto de uma foto, na perspectiva dela, e avisa quando dá empate. |
 | `exemplos/case-carregador/` | Case de duas peças para placa eletrônica: moldura no contorno da placa, tampa por pressão, guia de luz do LED. |
 | `exemplos/sump-pendurado/` | Sump com bomba centrífuga impressa: 3 mesas, dobradiça, peças desmontáveis, conta de esforço das garras. |
 
 ## Requisitos
 - Windows com **Python 3.10+**.
+- Só para `encaixar_mesa.py` e `comparar_fontes.py`: `pip install numpy scipy pillow`.
 - **OrcaSlicer** instalado (padrão `C:\Program Files\OrcaSlicer`; outro lugar: variável `ORCA_DIR`).
 - **Fusion 360** com o MCP oficial da Autodesk ativado (Preferências → Geral → API → Fusion MCP Server). O plugin
   já conecta o Claude Code a ele na porta padrão 27182; se a sua for outra, ajuste `.mcp.json`.
