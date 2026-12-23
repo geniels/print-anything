@@ -49,7 +49,7 @@ Cada etapa tem uma conferência; não pule nenhuma, porque cada uma pegou um err
 | Haste ou eixo alto e fino | altura ÷ diâmetro até ~6 imprime firme; acima balança: engrosse (eixo do rotor Ø7 → Ø10) ou ligue as hastes com tubo/anel com janelas |
 | Placa horizontal entre hastes | não imprime no ar; use parede vertical ligando as hastes |
 | Disco largo sobre coluna estreita | saia (cilindro) por baixo com janelas para água/ar |
-| Borda que toca a mesa | chanfro 0,8–1 mm (pé de elefante), não raio |
+| Borda que toca a mesa | chanfro 0,8–1 mm (pé de elefante), não raio; em traço fino ele come o apoio: deixe ≥ 5 mm na mesa ou use brim |
 | Furo que nasce na mesa (eixo, pino) | chanfro 0,5 mm a 45° na boca: a 1ª camada esmagada estreitou e entortou a boca de um furo Ø2,2 e o eixo não ficou no centro |
 | Cantos verticais externos | raio R3, igual em peças que encostam (ficam com uma linha só) |
 | Parafuso M3 no plástico | furo-guia Ø2,5; rosca ≥ 6 mm (2×d); passante Ø3,4; ressalto ≥ R4 |

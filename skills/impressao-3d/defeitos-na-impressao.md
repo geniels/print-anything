@@ -31,3 +31,11 @@
    printing", mas pelo código ela só vale para impressoras com CFS.
 7. `z_offset` do `[bltouch]` no Klipper: **valor maior = bico mais perto da mesa**. A malha é medida pelo sensor e
    não depende do `z_offset`: dá para ajustar o `z_offset` depois, na 1ª camada, sem refazer a malha.
+8. **Peça soltou da mesa:** ache o momento e descarte causas antes de mudar algo, só com leitura.
+   - Hora e estado: `/server/history/list`. No `klippy.log`, "Exiting SD card print (position N)" dá o byte do G-code onde
+     parou; conte os `;LAYER_CHANGE` até ali para saber a camada, e o último `; printing object` diz a peça.
+   - Temperatura real da mesa e do bico: linhas `Stats` do mesmo log.
+   - Altura do bico: some o `z_offset` carregado e o ajuste ao vivo. O log pode mostrar 2,154 enquanto o valor em uso é
+     2,269, porque `homing_origin` Z estava em −0,1155 (o `printer.cfg` já tinha o novo, sem reiniciar).
+   - Compare com uma impressão que segurou: se mesa, bico e ventoinha são iguais, olhe a área e a largura do apoio.
+   - O log não mostra mesa suja nem qual peça soltou primeiro: pergunte e peça foto.

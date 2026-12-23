@@ -24,6 +24,7 @@ usuário). De 12 para 8 mm o tempo e o peso caíram ~27%.
 3. Escolha o perfil de cada letra pela área e pelo centro da caixa (os miolos também viram perfis) e confira o volume.
 4. Deixe `espessura` e `chanfro` como parâmetros do usuário: mudar de 12 para 8 mm foi uma linha.
 5. Chanfro da frente conforme o traço: 1,2 mm em traço de 11 mm ou mais; **0,6 mm em traço abaixo de 5 mm** (*).
+   Com a frente na mesa, o chanfro sai do apoio: confira o traço que sobra (veja "Letras finas soltando da mesa").
 6. Confira a folga entre letras vizinhas (≥ 1,5 mm); pingo do `i` perto do `f` é o ponto crítico.
 
 **Encaixar na mesa**
@@ -33,6 +34,17 @@ usuário). De 12 para 8 mm o tempo e o peso caíram ~27%.
 3. Separe por linhas inteiras da frase quando couber (rode o encaixe uma vez por grupo de linhas); facilita a montagem.
 4. O Orca rearruma as peças ao importar. Gere cada mesa com `orca_projeto.py ... --manter-posicao --saida Mesa1.3mf
    pasta_nova/M1_*.stl`. Confira desenhando a 1ª camada do G-code: nº de manchas separadas = nº de peças, e letras espelhadas.
+
+**Letras finas soltando da mesa** (aconteceu na 1ª tentativa: mesa de 27 peças, sem brim, parada na 6ª camada, a 1,2 mm)
+1. Meça o apoio antes de fatiar: largura do traço − 2 × chanfro − 2 × compensação do pé de elefante. O traço fino de ~4,6 mm
+   ficou com ~3,3 mm na mesa e perdeu 31 a 34% da área (pingos e acento, ~40%). As letras grandes, com ~10 mm de apoio e
+   perda de 20 a 23%, seguraram com a mesma mesa, a mesma altura de bico e a mesma ventoinha.
+2. Causa provável (*): apoio estreito + quase 300 viagens rápidas por camada entre as peças; uma borda levanta, o bico esbarra
+   e solta a letra. Gordura na mesa não foi descartada.
+3. O menor apoio que segurou até agora foi ~5,6 mm (pingo grande). Abaixo de ~5 mm, avise o usuário **antes** de imprimir e ofereça, do que mais segura para o que menos segura:
+   brim de 3 mm (leva ~3 mm de apoio a ~9, mas é cortado na borda à mostra) ou tirar o chanfro do traço fino.
+4. Se ele preferir sem brim e com chanfro: lavar a mesa com detergente, `initial_layer_infill_speed` 50 (o perfil da KE usa
+   105) e `filament_z_hop` 0,4 (o padrão é 0,2). Custa 2 a 3 min por mesa; ainda sem impressão de confirmação (*).
 
 **Fiapos entre muitas peças pequenas (PETG):** secar o filamento primeiro; depois `filament_retraction_length` 0,8 mm (a KE
 vem com 0,5) no filamento do projeto, +1 min por mesa (*). Baixar o bico só se isso não bastar, uma mudança por vez.
