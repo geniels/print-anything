@@ -34,6 +34,9 @@ usuário). De 12 para 8 mm o tempo e o peso caíram ~27%.
 3. Separe por linhas inteiras da frase quando couber (rode o encaixe uma vez por grupo de linhas); facilita a montagem.
 4. O Orca rearruma as peças ao importar. Gere cada mesa com `orca_projeto.py ... --manter-posicao --saida Mesa1.3mf
    pasta_nova/M1_*.stl`. Confira desenhando a 1ª camada do G-code: nº de manchas separadas = nº de peças, e letras espelhadas.
+5. O Orca avisa "muito perto de outros, e colisões podem ser causadas": alarme falso com peças encaixadas. No modo "por
+   camada" ele compara o contorno convexo (um elástico em volta da peça), não a distância real. Confirme
+   `print_sequence = by layer` e a folga medida (aqui, 2,4 mm no pior par), e não use "Organizar", que desfaz o encaixe.
 
 **Letras finas soltando da mesa** (aconteceu na 1ª tentativa: mesa de 27 peças, sem brim, parada na 6ª camada, a 1,2 mm)
 1. Meça o apoio antes de fatiar: largura do traço − 2 × chanfro − 2 × compensação do pé de elefante. O traço fino de ~4,6 mm

@@ -184,7 +184,7 @@ A barra de cima pode mostrar o nome do perfil pai (ex.: "0.20mm Standard") com o
 modificações: não clique em ↺; confira um valor alterado (ex.: Velocidade → Parede externa).
 
 ## 6b. Defeito na peça impressa
-Antes de mudar configuração, siga [defeitos-na-impressao.md](defeitos-na-impressao.md). Ele cobre: o G-code camada a
+Antes de mudar configuração, ou se o sensor soltou, o bico bateu na mesa ou é preciso recalibrar, siga [defeitos-na-impressao.md](defeitos-na-impressao.md). Ele cobre: o G-code camada a
 camada, a malha da mesa lida na impressora, o log do sensor, a calibração só uma vez e a que a tela
 da Ender-3 V3 KE faz sozinha.
 

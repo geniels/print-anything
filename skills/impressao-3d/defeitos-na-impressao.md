@@ -30,7 +30,8 @@
    `gcode_macro.cfg` (com cópia antes; ainda não testado). Na janela de envio do Orca 2.4.1 há "Calibrate before
    printing", mas pelo código ela só vale para impressoras com CFS.
 7. `z_offset` do `[bltouch]` no Klipper: **valor maior = bico mais perto da mesa**. A malha é medida pelo sensor e
-   não depende do `z_offset`: dá para ajustar o `z_offset` depois, na 1ª camada, sem refazer a malha.
+   não depende do `z_offset`: dá para ajustar o `z_offset` depois, na 1ª camada, sem refazer a malha. O valor só vale para
+   a posição atual do sensor: reencaixado, foi de 2,269 para 2,439. Não reaproveite número antigo.
 8. **Peça soltou da mesa:** ache o momento e descarte causas antes de mudar algo, só com leitura.
    - Hora e estado: `/server/history/list`. No `klippy.log`, "Exiting SD card print (position N)" dá o byte do G-code onde
      parou; conte os `;LAYER_CHANGE` até ali para saber a camada, e o último `; printing object` diz a peça.
@@ -39,3 +40,24 @@
      2,269, porque `homing_origin` Z estava em −0,1155 (o `printer.cfg` já tinha o novo, sem reiniciar).
    - Compare com uma impressão que segurou: se mesa, bico e ventoinha são iguais, olhe a área e a largura do apoio.
    - O log não mostra mesa suja nem qual peça soltou primeiro: pergunte e peça foto.
+9. **Sensor soltou e o bico bateu na mesa** (KE com CR-Touch; sequência que funcionou, ~1 h). Um passo por vez, cada um com o
+   OK do usuário, que fica ao lado com a mão no botão de desligar. Antes de tudo, copie o `printer.cfg`.
+   1. Usuário, com ela desligada: sensor firme e no ângulo certo, pino reto, bico e chapa sem marca, barra do X nivelada.
+      Até terminar, nada de home, nivelamento pela tela ou impressão.
+   2. Pino, sem mover nada: `BLTOUCH_DEBUG COMMAND=pin_down` / `pin_up`, 3 vezes. A impressora responde "ok" mesmo se o pino
+      não descer: só o usuário confirma.
+   3. Toque: `pin_down`, `BLTOUCH_DEBUG COMMAND=touch_mode` e `QUERY_PROBE` repetido enquanto o usuário empurra o pino com o
+      dedo. Tem de dar `TRIGGERED`; é esse sinal que para o bico. Falhou no 2 ou no 3: troque o sensor.
+   4. `G28` e `PROBE_ACCURACY SAMPLES=10` no centro. Deu 0,015 mm de variação; acima de ~0,02, pare e procure folga. Leia a
+      rotina `homing_override` antes de prometer que nada aquece ou se mexe.
+   5. Mesa a 78 °C por 5 min, `G28`, `BED_MESH_CALIBRATE PROBE_COUNT=9,9 ALGORITHM=bicubic` (menos de 3 min). **Compare com a
+      malha antiga antes de salvar:** tire o plano das duas. Desenho igual com inclinação diferente = a barra do X se mexeu,
+      e a malha compensa; ponto isolado fora dos vizinhos = refaça.
+   6. `BED_MESH_PROFILE SAVE=malha9` e `SAVE_CONFIG`. A malha vai também para `default`, que o home da KE carrega.
+   7. Altura com papel (~0,1 mm a folha), frio e bico limpo. **Confira em que Z o bico está:** o ajuste pela tela refaz o
+      home e para em Z = 0, não na altura em que você o deixou. Serve só para não raspar.
+   8. Ajuste fino na 1ª camada: 5 quadrados de 30 × 30 × 0,2 mm, no centro e nos cantos, com o perfil da peça real (4 min).
+      Comece alto e desça de 0,01 a 0,02 mm. Canto diferente dos outros = malha, não altura.
+   9. Leia de novo o `printer.cfg`: `z_offset` e malhas gravados. Ressonância, só se correia ou cabeçote afrouxou; PID e fluxo não.
+   Aviso que veio antes: pino agarrando e "BLTouch failed to deploy" por 5 dias. Trate isso como troca de sensor, não como
+   algo a contornar cutucando o pino.
