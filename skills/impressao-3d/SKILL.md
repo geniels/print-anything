@@ -79,6 +79,7 @@ Cada etapa tem uma conferência; não pule nenhuma, porque cada uma pegou um err
 5. Letras de texto: `SketchText` nativo do Fusion com a fonte instalada (`fontName`) e `OffsetFacesFeature` para
    engrossar. Com várias mesas, gere um gabarito de parede em PDF (folhas A4 com moldura tracejada) para alinhar.
 6. Frente para cima (chaveiro) ou duas cores sem trocador: [topo-e-duas-cores.md](topo-e-duas-cores.md).
+7. Frase ou texto copiado de uma foto (achar a fonte, tamanho, muitas letras por mesa): [letreiro-de-frase.md](letreiro-de-frase.md).
 
 **Esforço:** faça a conta à mão quando houver carga (peso, alavanca, momento ÷ braço, σ = M / (b·t²/6)).
 Para PETG entre camadas, mire em ≤ 1/10 de ~20 MPa se a carga for contínua e na água (fluência).
