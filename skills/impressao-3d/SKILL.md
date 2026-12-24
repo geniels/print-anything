@@ -156,6 +156,8 @@ O script resolve as armadilhas abaixo; se for gerar à mão, resolva todas:
 - Manter `inherits` apontando para o perfil de sistema, senão "processo incompatível" (erro -17).
 - Gravar `curr_bed_type` (ex.: "High Temp Plate"); sem isso vira "Cool Plate" e a mesa muda de temperatura.
 - Preencher `different_settings_to_system` no .3mf; vazio, a interface volta tudo ao perfil de fábrica.
+  Inclua também o ajuste que o perfil de sistema nem menciona (ex.: `internal_bridge_speed`): sem ele na lista, a
+  interface pode voltá-lo ao padrão. Confira pelo tempo: se mudar ao clicar em Fatiar, algum ajuste não entrou.
 - Confira no G-code: `M190 S<mesa>` e `M109 S<bico>` têm de bater com o pedido.
 - Com essas correções, o .3mf foi validado na interface do Orca 2.4: abre com os valores certos e sem seta laranja.
 

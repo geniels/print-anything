@@ -20,7 +20,8 @@ NAO_COMPARAR = {
     'name', 'inherits', 'from', 'instantiation', 'type', 'setting_id', 'filament_id', 'version',
     'compatible_printers', 'compatible_printers_condition', 'compatible_prints',
     'compatible_prints_condition', 'print_settings_id', 'filament_settings_id',
-    'printer_settings_id', 'renamed_from', 'is_custom_defined', 'description',
+    'printer_settings_id', 'renamed_from', 'is_custom_defined', 'description', 'curr_bed_type',
+    'filament_extruder_variant', 'print_extruder_variant', 'print_extruder_id',
 }
 
 
@@ -111,7 +112,12 @@ def _normal(v):
     return [str(x) for x in v] if isinstance(v, list) else [str(v)]
 
 
-def diferencas_do_sistema(projeto, sistema_achatado):
-    """Chaves cujo valor no projeto difere do perfil de sistema (formato do .3mf)."""
-    return sorted(k for k in sistema_achatado
-                  if k not in NAO_COMPARAR and k in projeto and _normal(projeto[k]) != _normal(sistema_achatado[k]))
+def diferencas_do_sistema(projeto, sistema_achatado, pedidas=()):
+    """Chaves cujo valor no projeto difere do perfil de sistema (formato do .3mf).
+
+    `pedidas`: chaves do perfil usado. As que o sistema não menciona (valem o padrão do Orca) entram sempre;
+    sem isso, a interface as devolveria ao padrão.
+    """
+    return sorted(k for k in set(sistema_achatado) | set(pedidas)
+                  if k not in NAO_COMPARAR and k in projeto
+                  and (k not in sistema_achatado or _normal(projeto[k]) != _normal(sistema_achatado[k])))

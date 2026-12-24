@@ -78,6 +78,12 @@ class TestePerfis(unittest.TestCase):
         self.assertEqual(diferencas_do_sistema(f, self.p.sistema_achatado('filament', 'Creality PETG')),
                          ['hot_plate_temp', 'nozzle_temperature'])
 
+    def test_ajuste_que_o_perfil_de_sistema_nao_menciona(self):
+        sistema = self.p.sistema_achatado('filament', 'Creality PETG')
+        projeto = dict(sistema, filament_z_hop=['0.4'], chave_do_orca=['1'])
+        self.assertEqual(diferencas_do_sistema(projeto, sistema, {'filament_z_hop', 'name', 'fora_do_projeto'}),
+                         ['filament_z_hop'])
+
 
 @unittest.skipUnless(encaixar_mesa, 'precisa de numpy, scipy e pillow')
 class TesteEncaixe(unittest.TestCase):

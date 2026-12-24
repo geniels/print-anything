@@ -53,13 +53,13 @@ def preparar(perfis, tipo, nome, ajustes=None, novo_nome=None):
     return completo
 
 
-def corrigir_diferencas(caminho_3mf, perfis):
+def corrigir_diferencas(caminho_3mf, perfis, proc_usado=(), fil_usado=()):
     with zipfile.ZipFile(caminho_3mf) as z:
         cfg = json.loads(z.read('Metadata/project_settings.config'))
         itens = [(i, z.read(i.filename)) for i in z.infolist()]
     proc, *fils, maq = cfg['inherits_group']
-    listas = [diferencas_do_sistema(cfg, perfis.sistema_achatado('process', proc))]
-    listas += [diferencas_do_sistema(cfg, perfis.sistema_achatado('filament', f)) for f in fils]
+    listas = [diferencas_do_sistema(cfg, perfis.sistema_achatado('process', proc), proc_usado)]
+    listas += [diferencas_do_sistema(cfg, perfis.sistema_achatado('filament', f), fil_usado) for f in fils]
     listas.append(diferencas_do_sistema(cfg, perfis.sistema_achatado('machine', maq)))
     cfg['different_settings_to_system'] = [';'.join(x) for x in listas]
     tmp = caminho_3mf + '.tmp'
@@ -199,7 +199,7 @@ def main(argv=None):
         return 1
     if a.pausa:
         inserir_pausas(saida, a.pausa)
-    listas = corrigir_diferencas(saida, perfis)
+    listas = corrigir_diferencas(saida, perfis, proc, fil)
     print(os.path.basename(saida))
     for t, x in zip(('processo', 'filamento', 'impressora'), (listas[0], listas[1], listas[-1])):
         print(f'  alterado em relação ao sistema ({t}): {", ".join(x) or "nada"}')

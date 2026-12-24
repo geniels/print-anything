@@ -47,7 +47,17 @@ usuário). De 12 para 8 mm o tempo e o peso caíram ~27%.
 3. O menor apoio que segurou até agora foi ~5,6 mm (pingo grande). Abaixo de ~5 mm, avise o usuário **antes** de imprimir e ofereça, do que mais segura para o que menos segura:
    brim de 3 mm (leva ~3 mm de apoio a ~9, mas é cortado na borda à mostra) ou tirar o chanfro do traço fino.
 4. Se ele preferir sem brim e com chanfro: lavar a mesa com detergente, `initial_layer_infill_speed` 50 (o perfil da KE usa
-   105) e `filament_z_hop` 0,4 (o padrão é 0,2). Custa 2 a 3 min por mesa; ainda sem impressão de confirmação (*).
+   105) e `filament_z_hop` 0,4 (o padrão é 0,2). Custa 2 a 3 min por mesa. Resultado na 2ª tentativa, com a altura do bico
+   também refeita: a mesa foi até o fim (40 camadas) e 24 de 27 peças seguraram; não dá para separar o efeito de cada mudança.
+5. Soltaram só no fim os dois `i` sem pingo e o `r` finos: 165, 165 e 224 mm² de apoio, as 3 menores áreas entre as
+   letras; de 311 mm² para cima, todas seguraram. Pingos e acento (30 a 97 mm²) também: são curtos. Liste a área de apoio
+   das peças e trate como risco toda haste comprida abaixo de ~300 mm².
+6. Causa provável de soltar no fim (*): fechar o topo. Num traço de ~5 mm, os trechos de preenchimento passam de 5 para até
+   132 por camada, a 100–190 mm/s, com a peça já na altura toda. Desacelere os três, não só o último:
+   `internal_bridge_speed` 60 (o de mais trechos), `internal_solid_infill_speed` 80, `top_surface_speed` 60, e
+   `top_surface_acceleration` e `internal_solid_infill_acceleration` 2000. Custou 21 min em 3h29; falta imprimir (*).
+7. Soltou nas últimas camadas? Com a frente na mesa, o topo aberto é o **verso**: olhe a frente antes de reimprimir.
+   Pergunte também se soltou imprimindo ou com a mesa esfriando; no PETG, soltar ao esfriar é normal.
 
 **Fiapos entre muitas peças pequenas (PETG):** secar o filamento primeiro; depois `filament_retraction_length` 0,8 mm (a KE
 vem com 0,5) no filamento do projeto, +1 min por mesa (*). Baixar o bico só se isso não bastar, uma mudança por vez.

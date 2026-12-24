@@ -38,6 +38,10 @@
    - Temperatura real da mesa e do bico: linhas `Stats` do mesmo log.
    - Altura do bico: some o `z_offset` carregado e o ajuste ao vivo. O log pode mostrar 2,154 enquanto o valor em uso é
      2,269, porque `homing_origin` Z estava em −0,1155 (o `printer.cfg` já tinha o novo, sem reiniciar).
+     Cada toque no ajuste da tela vira uma linha `bltouch: z_offset: ...` com hora: procure por ela antes de repetir um valor
+     anotado, porque o usuário pode ter ajustado na 1ª camada (2,439 anotado, 2,429 em uso).
+   - O log do dia passa a `klippy.log.AAAA-MM-DD` depois de reiniciar e tem ~30 MB: baixe em partes (`curl -r`) e confira o
+     tamanho, porque um download cortado parece um log sem a impressão.
    - Compare com uma impressão que segurou: se mesa, bico e ventoinha são iguais, olhe a área e a largura do apoio.
    - O log não mostra mesa suja nem qual peça soltou primeiro: pergunte e peça foto.
 9. **Sensor soltou e o bico bateu na mesa** (KE com CR-Touch; sequência que funcionou, ~1 h). Um passo por vez, cada um com o
